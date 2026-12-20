@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "author": "template",
+  "author": "Hesperok",
   "editor": "wokwi",
   "parts": [
     {
@@ -9,11 +9,60 @@
       "top": 0,
       "left": 0,
       "attrs": {}
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "trace",
+      "top": 35,
+      "left": 360,
+      "attrs": {
+        "channelNames": "TX,LED,SCL,SDA,ADC,KEY,EVENT,STORE"
+      }
     }
   ],
   "connections": [
-    ["$serialMonitor:TX", "nucleo:PA3", "", []],
-    ["$serialMonitor:RX", "nucleo:PA2", "", []]
+    [
+      "$serialMonitor:TX",
+      "nucleo:PA3",
+      "",
+      []
+    ],
+    [
+      "$serialMonitor:RX",
+      "nucleo:PA2",
+      "",
+      []
+    ],
+    [
+      "nucleo:PA2",
+      "trace:D0",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PA5",
+      "trace:D1",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PB8",
+      "trace:D2",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PB9",
+      "trace:D3",
+      "purple",
+      []
+    ],
+    [
+      "trace:GND",
+      "nucleo:GND.1",
+      "black",
+      []
+    ]
   ],
   "dependencies": {}
 }

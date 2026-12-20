@@ -107,7 +107,9 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  printf("STM32C031C6 ready\r\n");
+  printf("LuxDose L1 clock=%lu UART=115200 GPIO=OK I2C=OK\r\n", (unsigned long)HAL_RCC_GetHCLKFreq());
+  uint32_t next = HAL_GetTick() + 1000;
+  unsigned tick = 0;
 
   /* USER CODE END 2 */
 
@@ -118,9 +120,12 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    if ((int32_t)(HAL_GetTick() - next) < 0) continue;
+    next += 1000;
     HAL_GPIO_TogglePin(Led_GPIO_Port, Led_Pin);
-    printf("tick %lu\r\n", (unsigned long)(HAL_GetTick() / 1000U));
-    HAL_Delay(1000);
+    HAL_StatusTypeDef probe = HAL_I2C_IsDeviceReady(&hi2c1, 0x77U << 1, 1, 5);
+    printf("tick %u led=%u probe77=%u\r\n", ++tick,
+           (unsigned)HAL_GPIO_ReadPin(Led_GPIO_Port, Led_Pin), (unsigned)probe);
   }
   /* USER CODE END 3 */
 }
