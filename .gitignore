@@ -4,3 +4,4 @@ wokwi.vcd
 *.swp
 journal.img
 wokwi.vcd
+tests/build/
