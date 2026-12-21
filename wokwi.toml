@@ -3,3 +3,9 @@ version = 1
 firmware = 'firmware/build/firmware.hex'
 elf = 'firmware/build/firmware.elf'
 rfc2217ServerPort = 47235
+
+[[sdcard]]
+part = 'card'
+image = 'journal.img'
+size = '8M'
+writeback = true

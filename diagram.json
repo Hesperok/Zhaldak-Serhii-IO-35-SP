@@ -14,55 +14,74 @@
       "type": "wokwi-logic-analyzer",
       "id": "trace",
       "top": 35,
-      "left": 360,
+      "left": 380,
       "attrs": {
         "channelNames": "TX,LED,SCL,SDA,ADC,KEY,EVENT,STORE"
       }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "light",
+      "top": 15,
+      "left": -235,
+      "attrs": {
+        "lux": "500"
+      }
+    },
+    {
+      "type": "board-bmp180",
+      "id": "bmp",
+      "top": -145,
+      "left": 215,
+      "attrs": {
+        "temperature": "24"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sample",
+      "top": 235,
+      "left": -185,
+      "attrs": {
+        "color": "blue",
+        "key": "S"
+      }
+    },
+    {
+      "type": "wokwi-microsd-card",
+      "id": "card",
+      "top": 245,
+      "left": 220,
+      "attrs": {}
     }
   ],
   "connections": [
-    [
-      "$serialMonitor:TX",
-      "nucleo:PA3",
-      "",
-      []
-    ],
-    [
-      "$serialMonitor:RX",
-      "nucleo:PA2",
-      "",
-      []
-    ],
-    [
-      "nucleo:PA2",
-      "trace:D0",
-      "purple",
-      []
-    ],
-    [
-      "nucleo:PA5",
-      "trace:D1",
-      "purple",
-      []
-    ],
-    [
-      "nucleo:PB8",
-      "trace:D2",
-      "purple",
-      []
-    ],
-    [
-      "nucleo:PB9",
-      "trace:D3",
-      "purple",
-      []
-    ],
-    [
-      "trace:GND",
-      "nucleo:GND.1",
-      "black",
-      []
-    ]
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "nucleo:PA2", "trace:D0", "purple", [] ],
+    [ "nucleo:PA5", "trace:D1", "purple", [] ],
+    [ "nucleo:PB8", "trace:D2", "purple", [] ],
+    [ "nucleo:PB9", "trace:D3", "purple", [] ],
+    [ "nucleo:PB0", "trace:D4", "purple", [] ],
+    [ "nucleo:PA1", "trace:D5", "purple", [] ],
+    [ "nucleo:PB1", "trace:D6", "purple", [] ],
+    [ "nucleo:PB2", "trace:D7", "purple", [] ],
+    [ "trace:GND", "nucleo:GND.1", "black", [] ],
+    [ "light:VCC", "nucleo:3V3", "red", [] ],
+    [ "light:GND", "nucleo:GND.1", "black", [] ],
+    [ "light:AO", "nucleo:PA0", "green", [] ],
+    [ "sample:1.l", "nucleo:PA1", "blue", [] ],
+    [ "sample:2.l", "nucleo:GND.1", "black", [] ],
+    [ "bmp:VCC", "nucleo:3V3", "red", [] ],
+    [ "bmp:GND", "nucleo:GND.1", "black", [] ],
+    [ "bmp:SDA", "nucleo:PB9", "orange", [] ],
+    [ "bmp:SCL", "nucleo:PB8", "green", [] ],
+    [ "card:VCC", "nucleo:3V3", "red", [] ],
+    [ "card:GND", "nucleo:GND.1", "black", [] ],
+    [ "card:CS", "nucleo:PA4", "gold", [] ],
+    [ "card:SCK", "nucleo:PB3", "cyan", [] ],
+    [ "card:DO", "nucleo:PB4", "magenta", [] ],
+    [ "card:DI", "nucleo:PB5", "yellow", [] ]
   ],
   "dependencies": {}
 }

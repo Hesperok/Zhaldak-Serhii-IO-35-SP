@@ -18,6 +18,8 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "card_store.h"
+#include "stand.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -73,6 +75,19 @@ int __io_putchar(int ch)
   return ch;
 }
 
+static int sd_dev_read(void *ctx, uint32_t lba, uint8_t out[512])
+{
+  return sd_read_sector((SdCard *)ctx, lba, out);
+}
+
+static int sd_dev_write(void *ctx, uint32_t lba, const uint8_t in[512])
+{
+  probe_store(true);
+  int rc = sd_write_sector((SdCard *)ctx, lba, in);
+  probe_store(false);
+  return rc;
+}
+
 /* USER CODE END 0 */
 
 /**
@@ -107,25 +122,86 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  printf("LuxDose L1 clock=%lu UART=115200 GPIO=OK I2C=OK\r\n", (unsigned long)HAL_RCC_GetHCLKFreq());
-  uint32_t next = HAL_GetTick() + 1000;
-  unsigned tick = 0;
+  Thermometer t = {0};
+  Window filter = {0};
+  Key key = {0};
+  SdCard sd = {0};
+  StoreState store = {0};
 
-  /* USER CODE END 2 */
-
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
-  while (1)
+  int init = stand_init();
+  int err = identify(&t, bmp_bus);
+  int sd_rc = sd_init(&sd, stand_spi_link());
+  int load_rc = -1;
+  int commit_rc = -1;
+  BlockDev bdev = {sd_dev_read, sd_dev_write, &sd};
+  if (sd_rc == 0)
   {
-    /* USER CODE END WHILE */
+    load_rc = store_load(&bdev, &store);
+    ExposureRecord probe_rec = {
+      .specimen_id = 1u,
+      .dose_permille_ms = 1000000u,
+      .valid_ms = 2000u,
+      .skip_ms = 0u,
+      .temp_min_dc = 240,
+      .temp_max_dc = 240,
+      .flags = 1u,
+      .reserved = 0u
+    };
+    commit_rc = store_commit(&bdev, &store, &probe_rec);
+  }
+  uint16_t raw = 0;
+  int adc = init ? init : adc_read(&raw);
+  led_set(false);
+  printf("LuxDose L2 SELFTEST adc=%d raw=%u key=%d id=%02x bus=%d trim=%u,%u,%d,%d sd=%d hc=%d ocr=%08lx load=%d commit=%d seq=%lu\r\n",
+         adc, raw, key_down(), t.id, err, t.ac5, t.ac6, t.mc, t.md,
+         sd_rc, sd.high_cap ? 1 : 0, (unsigned long)sd.ocr,
+         load_rc, commit_rc, (unsigned long)store.last.seq);
 
-    /* USER CODE BEGIN 3 */
-    if ((int32_t)(HAL_GetTick() - next) < 0) continue;
-    next += 1000;
-    HAL_GPIO_TogglePin(Led_GPIO_Port, Led_Pin);
-    HAL_StatusTypeDef probe = HAL_I2C_IsDeviceReady(&hi2c1, 0x77U << 1, 1, 5);
-    printf("tick %u led=%u probe77=%u\r\n", ++tick,
-           (unsigned)HAL_GPIO_ReadPin(Led_GPIO_Port, Led_Pin), (unsigned)probe);
+  uint32_t next = HAL_GetTick(), temp_at = next, read_at = 0, key_at = next;
+  int16_t temp = 0;
+  bool waiting = false;
+  unsigned count = 0;
+  for (;;)
+  {
+    uint32_t now = HAL_GetTick();
+    if ((int32_t)(now - key_at) >= 0)
+    {
+      key_at += 5u;
+      if (pressed(&key, key_down(), now))
+      {
+        probe_event(true);
+        printf("KEY ms=%lu\r\n", (unsigned long)now);
+        probe_event(false);
+      }
+    }
+    if ((int32_t)(now - temp_at) >= 0)
+    {
+      temp_at += 1000u;
+      if (err)
+        err = identify(&t, bmp_bus);
+      if (!err)
+        err = request_temp(bmp_bus);
+      waiting = !err;
+      read_at = HAL_GetTick() + 6u;
+    }
+    if (waiting && (int32_t)(now - read_at) >= 0)
+    {
+      err = read_temp(&t, bmp_bus, &temp);
+      waiting = false;
+    }
+    if ((int32_t)(now - next) >= 0)
+    {
+      next += 20u;
+      adc = init ? init : adc_read(&raw);
+      unsigned level = adc ? 1001u : light(&filter, raw);
+      if (++count % 25u == 0u)
+      {
+        led_set((count / 25u) & 1u);
+        printf("S ms=%lu adc=%d raw=%u rel=%u UT=%u deciC=%d err=%d key=%u sd=%d seq=%lu\r\n",
+               (unsigned long)now, adc, raw, level, t.ut, temp, err,
+               key.stable ? 1u : 0u, sd_rc, (unsigned long)store.last.seq);
+      }
+    }
   }
   /* USER CODE END 3 */
 }

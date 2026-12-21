@@ -1,0 +1,22 @@
+name: LuxDose CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check layer dependencies and run host tests with coverage
+        run: make coverage HOST_CC=gcc
+
+  firmware-build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ARM firmware in Docker
+        run: make build
