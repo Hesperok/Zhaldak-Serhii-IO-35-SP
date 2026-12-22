@@ -1,0 +1,127 @@
+{
+  "FAULT.uart": {
+    "boot": {},
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "650",
+        "min_us": "109",
+        "avg_us": "123",
+        "max_us": "135"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "21",
+        "min_us": "21",
+        "avg_us": "1282",
+        "max_us": "8781"
+      },
+      "key": {
+        "name": "key",
+        "n": "2589",
+        "min_us": "19",
+        "avg_us": "20",
+        "max_us": "23"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "6",
+        "min_us": "1128",
+        "avg_us": "15301",
+        "max_us": "49716"
+      },
+      "store": {
+        "name": "store",
+        "n": "1",
+        "min_us": "45648",
+        "avg_us": "45648",
+        "max_us": "45648"
+      },
+      "export": {
+        "name": "export",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "loop": {
+        "name": "loop",
+        "n": "456664",
+        "min_us": "14",
+        "avg_us": "16",
+        "max_us": "63158"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "6",
+        "min_us": "13",
+        "avg_us": "2243",
+        "max_us": "12737"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "649",
+      "min_us": "-19846",
+      "max_us": "50020",
+      "missed": "2",
+      "hist": "641,1,1,0,6"
+    },
+    "mem": {
+      "stack_used": 480,
+      "stack_total": 1024,
+      "heap_arena": 0,
+      "heap_used": 0,
+      "heap_free": 0
+    },
+    "load_uart": {
+      "pct": "7",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "5",
+      "store_err": "0"
+    },
+    "last": {
+      "ok": "1",
+      "slot": "0",
+      "dmg": "0",
+      "seq": "19",
+      "id": "17",
+      "dose": "5135508",
+      "valid": "6793",
+      "skip": "5000",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "2"
+    },
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 0,
+    "pong_lat_max_us": 0,
+    "hb_count": 17,
+    "hb_first_ms": 1056,
+    "hb_last_ms": 17056
+  },
+  "FAULT.vcd": {
+    "vcd_end_ms": 18638.073,
+    "adc_n": 929,
+    "adc_min_us": 153.1,
+    "adc_avg_us": 20017.7,
+    "adc_max_us": 70024.6,
+    "adc_missed_gt25ms": 4,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 1,
+    "store_max_us": 4069.5
+  }
+}

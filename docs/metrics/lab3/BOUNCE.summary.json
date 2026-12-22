@@ -1,0 +1,191 @@
+{
+  "BOUNCE.uart": {
+    "boot": {},
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "730",
+        "min_us": "109",
+        "avg_us": "125",
+        "max_us": "135"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "30",
+        "min_us": "874",
+        "avg_us": "1181",
+        "max_us": "1489"
+      },
+      "key": {
+        "name": "key",
+        "n": "2776",
+        "min_us": "17",
+        "avg_us": "329",
+        "max_us": "52959"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "2",
+        "min_us": "1123",
+        "avg_us": "7086",
+        "max_us": "13049"
+      },
+      "store": {
+        "name": "store",
+        "n": "15",
+        "min_us": "45646",
+        "avg_us": "45649",
+        "max_us": "45654"
+      },
+      "export": {
+        "name": "export",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "loop": {
+        "name": "loop",
+        "n": "484445",
+        "min_us": "14",
+        "avg_us": "18",
+        "max_us": "52989"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "30",
+        "min_us": "20821",
+        "avg_us": "22990",
+        "max_us": "24950"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "2",
+        "min_us": "24",
+        "avg_us": "29",
+        "max_us": "34"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "729",
+      "min_us": "-19847",
+      "max_us": "40933",
+      "missed": "15",
+      "hist": "677,2,2,2,46"
+    },
+    "mem": {
+      "stack_used": 488,
+      "stack_total": 1024,
+      "heap_arena": 0,
+      "heap_used": 0,
+      "heap_free": 0
+    },
+    "load_uart": {
+      "pct": "2",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "0",
+      "store_err": "0"
+    },
+    "last": {},
+    "evt_count": 31,
+    "evts": [
+      {
+        "t_us": "2020675",
+        "name": "btn_open",
+        "id": "2",
+        "lat_us": "22016"
+      },
+      {
+        "t_us": "3266336",
+        "name": "btn_close",
+        "id": "2",
+        "dose": "903420",
+        "lat_us": "21995",
+        "commit": "0",
+        "seq": "4"
+      },
+      {
+        "t_us": "3522639",
+        "name": "btn_open",
+        "id": "3",
+        "lat_us": "23979"
+      },
+      {
+        "t_us": "3868315",
+        "name": "btn_close",
+        "id": "3",
+        "dose": "221508",
+        "lat_us": "23968",
+        "commit": "0",
+        "seq": "5"
+      },
+      {
+        "t_us": "4124611",
+        "name": "btn_open",
+        "id": "4",
+        "lat_us": "24950"
+      },
+      {
+        "t_us": "4465294",
+        "name": "btn_close",
+        "id": "4",
+        "dose": "219996",
+        "lat_us": "20950",
+        "commit": "0",
+        "seq": "6"
+      },
+      {
+        "t_us": "4721606",
+        "name": "btn_open",
+        "id": "5",
+        "lat_us": "22947"
+      },
+      {
+        "t_us": "5067286",
+        "name": "btn_close",
+        "id": "5",
+        "dose": "222264",
+        "lat_us": "22944",
+        "commit": "0",
+        "seq": "7"
+      },
+      {
+        "t_us": "5323597",
+        "name": "btn_open",
+        "id": "6",
+        "lat_us": "24938"
+      },
+      {
+        "t_us": "5669266",
+        "name": "btn_close",
+        "id": "6",
+        "dose": "220752",
+        "lat_us": "24924",
+        "commit": "0",
+        "seq": "8"
+      }
+    ],
+    "pong_count": 0,
+    "pong_lat_max_us": 0,
+    "hb_count": 18,
+    "hb_first_ms": 1056,
+    "hb_last_ms": 18056
+  },
+  "BOUNCE.vcd": {
+    "vcd_end_ms": 19158.314,
+    "adc_n": 955,
+    "adc_min_us": 152.9,
+    "adc_avg_us": 20017.2,
+    "adc_max_us": 63940.8,
+    "adc_missed_gt25ms": 17,
+    "key_to_evt_n": 31,
+    "key_to_evt_min_us": 20817.9,
+    "key_to_evt_avg_us": 22955.7,
+    "key_to_evt_max_us": 24947.8,
+    "store_n": 15,
+    "store_max_us": 4075.6
+  }
+}

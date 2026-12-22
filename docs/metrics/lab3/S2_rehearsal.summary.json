@@ -1,0 +1,161 @@
+{
+  "S2_rehearsal.uart": {
+    "boot": {
+      "arch": "superloop",
+      "lab": "3",
+      "hclk": "48000000",
+      "adc_us": "38842",
+      "bmp_us": "47240",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "36",
+      "dmg": "0"
+    },
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "10100",
+        "min_us": "103",
+        "avg_us": "123",
+        "max_us": "5152"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "404",
+        "min_us": "876",
+        "avg_us": "1182",
+        "max_us": "1492"
+      },
+      "key": {
+        "name": "key",
+        "n": "40391",
+        "min_us": "17",
+        "avg_us": "21",
+        "max_us": "53370"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "8",
+        "min_us": "1123",
+        "avg_us": "7536",
+        "max_us": "12783"
+      },
+      "store": {
+        "name": "store",
+        "n": "1",
+        "min_us": "45654",
+        "avg_us": "45654",
+        "max_us": "45654"
+      },
+      "export": {
+        "name": "export",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "loop": {
+        "name": "loop",
+        "n": "7138034",
+        "min_us": "14",
+        "avg_us": "16",
+        "max_us": "53398"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "2",
+        "min_us": "21932",
+        "avg_us": "23195",
+        "max_us": "24458"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "8",
+        "min_us": "14",
+        "avg_us": "842",
+        "max_us": "2249"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "10099",
+      "min_us": "-18318",
+      "max_us": "43428",
+      "missed": "3",
+      "hist": "10089,0,0,5,5"
+    },
+    "mem": {
+      "stack_used": 488,
+      "stack_total": 1024,
+      "heap_arena": 0,
+      "heap_used": 0,
+      "heap_free": 0
+    },
+    "load_uart": {
+      "pct": "2",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "0",
+      "store_err": "0"
+    },
+    "last": {
+      "ok": "1",
+      "slot": "0",
+      "dmg": "0",
+      "seq": "37",
+      "id": "35",
+      "dose": "90716220",
+      "valid": "119995",
+      "skip": "0",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "1"
+    },
+    "evt_count": 3,
+    "evts": [
+      {
+        "t_us": "5020591",
+        "name": "btn_open",
+        "id": "35",
+        "lat_us": "21932"
+      },
+      {
+        "t_us": "44714883",
+        "name": "budget_hit",
+        "id": "35",
+        "dose": "30009420"
+      },
+      {
+        "t_us": "125068806",
+        "name": "btn_close",
+        "id": "35",
+        "dose": "90716220",
+        "lat_us": "24458",
+        "commit": "0",
+        "seq": "37"
+      }
+    ],
+    "pong_count": 3,
+    "pong_lat_max_us": 36,
+    "hb_count": 209,
+    "hb_first_ms": 1056,
+    "hb_last_ms": 209056
+  },
+  "S2_rehearsal.vcd": {
+    "vcd_end_ms": 210125.397,
+    "adc_n": 10503,
+    "adc_min_us": 153.3,
+    "adc_avg_us": 20001.2,
+    "adc_max_us": 68410.2,
+    "adc_missed_gt25ms": 5,
+    "key_to_evt_n": 2,
+    "key_to_evt_min_us": 21928.4,
+    "key_to_evt_avg_us": 23191.3,
+    "key_to_evt_max_us": 24454.3,
+    "store_n": 1,
+    "store_max_us": 4077.4
+  }
+}

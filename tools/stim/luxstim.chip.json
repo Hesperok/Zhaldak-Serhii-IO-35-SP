@@ -1,0 +1,15 @@
+{
+  "name": "luxstim",
+  "author": "Hesperok",
+  "pins": ["KEY_OUT", "SDA_CLAMP"],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Stimulus Mode",
+      "type": "range",
+      "min": 0,
+      "max": 4,
+      "step": 1
+    }
+  ]
+}

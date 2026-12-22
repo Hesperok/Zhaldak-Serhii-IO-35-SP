@@ -1,0 +1,215 @@
+{
+  "S3.uart": {
+    "boot": {
+      "arch": "superloop",
+      "lab": "3",
+      "hclk": "48000000",
+      "adc_us": "38842",
+      "bmp_us": "47240",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "20",
+      "dmg": "0"
+    },
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "2057",
+        "min_us": "108",
+        "avg_us": "117",
+        "max_us": "142"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "94",
+        "min_us": "874",
+        "avg_us": "1180",
+        "max_us": "1488"
+      },
+      "key": {
+        "name": "key",
+        "n": "8049",
+        "min_us": "17",
+        "avg_us": "134",
+        "max_us": "52996"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "61",
+        "min_us": "1123",
+        "avg_us": "95183",
+        "max_us": "249347"
+      },
+      "store": {
+        "name": "store",
+        "n": "16",
+        "min_us": "45642",
+        "avg_us": "45647",
+        "max_us": "45655"
+      },
+      "export": {
+        "name": "export",
+        "n": "23",
+        "min_us": "218129",
+        "avg_us": "243944",
+        "max_us": "249255"
+      },
+      "loop": {
+        "name": "loop",
+        "n": "1412495",
+        "min_us": "14",
+        "avg_us": "21",
+        "max_us": "265544"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "31",
+        "min_us": "21317",
+        "avg_us": "24904",
+        "max_us": "50431"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "61",
+        "min_us": "14",
+        "avg_us": "124669",
+        "max_us": "225403"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "2056",
+      "min_us": "-19847",
+      "max_us": "262258",
+      "missed": "48",
+      "hist": "1909,10,21,43,73"
+    },
+    "mem": {
+      "stack_used": 488,
+      "stack_total": 1024,
+      "heap_arena": 0,
+      "heap_used": 0,
+      "heap_free": 0
+    },
+    "load_uart": {
+      "pct": "2",
+      "ore": "0",
+      "drop": "0",
+      "bad": "5",
+      "bmp_err": "0",
+      "store_err": "0"
+    },
+    "last": {
+      "ok": "1",
+      "slot": "1",
+      "dmg": "0",
+      "seq": "36",
+      "id": "34",
+      "dose": "625212",
+      "valid": "827",
+      "skip": "259",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "2"
+    },
+    "evt_count": 32,
+    "evts": [
+      {
+        "t_us": "1520664",
+        "name": "btn_open",
+        "id": "19",
+        "lat_us": "22006"
+      },
+      {
+        "t_us": "2674340",
+        "name": "btn_close",
+        "id": "19",
+        "dose": "631260",
+        "lat_us": "23998",
+        "commit": "0",
+        "seq": "21"
+      },
+      {
+        "t_us": "3720639",
+        "name": "btn_open",
+        "id": "20",
+        "lat_us": "21980"
+      },
+      {
+        "t_us": "4875283",
+        "name": "btn_close",
+        "id": "20",
+        "dose": "648648",
+        "lat_us": "24943",
+        "commit": "0",
+        "seq": "22"
+      },
+      {
+        "t_us": "5921573",
+        "name": "btn_open",
+        "id": "21",
+        "lat_us": "22914"
+      },
+      {
+        "t_us": "7067229",
+        "name": "btn_close",
+        "id": "21",
+        "dose": "637308",
+        "lat_us": "22894",
+        "commit": "0",
+        "seq": "23"
+      },
+      {
+        "t_us": "8123534",
+        "name": "btn_open",
+        "id": "22",
+        "lat_us": "24875"
+      },
+      {
+        "t_us": "9266197",
+        "name": "btn_close",
+        "id": "22",
+        "dose": "635040",
+        "lat_us": "21857",
+        "commit": "0",
+        "seq": "24"
+      },
+      {
+        "t_us": "10345482",
+        "name": "btn_open",
+        "id": "23",
+        "lat_us": "46823"
+      },
+      {
+        "t_us": "11466152",
+        "name": "btn_close",
+        "id": "23",
+        "dose": "801360",
+        "lat_us": "21813",
+        "commit": "0",
+        "seq": "25"
+      }
+    ],
+    "pong_count": 23,
+    "pong_lat_max_us": 223927,
+    "hb_count": 53,
+    "hb_first_ms": 1056,
+    "hb_last_ms": 53056
+  },
+  "S3.vcd": {
+    "vcd_end_ms": 53666.881,
+    "adc_n": 2400,
+    "adc_min_us": 152.9,
+    "adc_avg_us": 22339.9,
+    "adc_max_us": 282262.9,
+    "adc_missed_gt25ms": 50,
+    "key_to_evt_n": 32,
+    "key_to_evt_min_us": 21313.2,
+    "key_to_evt_avg_us": 25185.6,
+    "key_to_evt_max_us": 50427.7,
+    "store_n": 16,
+    "store_max_us": 4075.6
+  }
+}
