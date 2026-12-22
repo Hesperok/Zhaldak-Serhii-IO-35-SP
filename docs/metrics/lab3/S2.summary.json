@@ -1,0 +1,195 @@
+{
+  "S2.uart": {
+    "boot": {
+      "arch": "superloop",
+      "lab": "3",
+      "hclk": "48000000",
+      "adc_us": "21076",
+      "bmp_us": "29475",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "0",
+      "dmg": "0"
+    },
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "180329",
+        "min_us": "103",
+        "avg_us": "120",
+        "max_us": "5427"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "7214",
+        "min_us": "876",
+        "avg_us": "1181",
+        "max_us": "1500"
+      },
+      "key": {
+        "name": "key",
+        "n": "721171",
+        "min_us": "16",
+        "avg_us": "21",
+        "max_us": "53531"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "120",
+        "min_us": "1123",
+        "avg_us": "7877",
+        "max_us": "13434"
+      },
+      "store": {
+        "name": "store",
+        "n": "15",
+        "min_us": "45645",
+        "avg_us": "45648",
+        "max_us": "45651"
+      },
+      "export": {
+        "name": "export",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "loop": {
+        "name": "loop",
+        "n": "127460242",
+        "min_us": "14",
+        "avg_us": "16",
+        "max_us": "54846"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "31",
+        "min_us": "19456",
+        "avg_us": "23792",
+        "max_us": "30942"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "120",
+        "min_us": "13",
+        "avg_us": "1169",
+        "max_us": "2478"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "180328",
+      "min_us": "-19847",
+      "max_us": "53506",
+      "missed": "45",
+      "hist": "180173,4,9,57,85"
+    },
+    "mem": {
+      "stack_used": 488,
+      "stack_total": 1024,
+      "heap_arena": 0,
+      "heap_used": 0,
+      "heap_free": 0
+    },
+    "load_uart": {
+      "pct": "2",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "0",
+      "store_err": "0"
+    },
+    "last": {
+      "ok": "1",
+      "slot": "0",
+      "dmg": "0",
+      "seq": "15",
+      "id": "15",
+      "dose": "90709416",
+      "valid": "119986",
+      "skip": "0",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "1"
+    },
+    "evt_count": 46,
+    "evts": [
+      {
+        "t_us": "5023602",
+        "name": "btn_open",
+        "id": "1",
+        "lat_us": "24944"
+      },
+      {
+        "t_us": "44717861",
+        "name": "budget_hit",
+        "id": "1",
+        "dose": "30009420"
+      },
+      {
+        "t_us": "125066792",
+        "name": "btn_close",
+        "id": "1",
+        "dose": "90716220",
+        "lat_us": "22451",
+        "commit": "0",
+        "seq": "1"
+      },
+      {
+        "t_us": "245021593",
+        "name": "btn_open",
+        "id": "2",
+        "lat_us": "22934"
+      },
+      {
+        "t_us": "284712836",
+        "name": "budget_hit",
+        "id": "2",
+        "dose": "30007152"
+      },
+      {
+        "t_us": "365064778",
+        "name": "btn_close",
+        "id": "2",
+        "dose": "90713952",
+        "lat_us": "20438",
+        "commit": "0",
+        "seq": "2"
+      },
+      {
+        "t_us": "485019611",
+        "name": "btn_open",
+        "id": "3",
+        "lat_us": "20952"
+      },
+      {
+        "t_us": "524707850",
+        "name": "budget_hit",
+        "id": "3",
+        "dose": "30004884"
+      },
+      {
+        "t_us": "605067792",
+        "name": "btn_close",
+        "id": "3",
+        "dose": "90711684",
+        "lat_us": "23448",
+        "commit": "0",
+        "seq": "3"
+      },
+      {
+        "t_us": "725022605",
+        "name": "btn_open",
+        "id": "4",
+        "lat_us": "23946"
+      }
+    ],
+    "pong_count": 59,
+    "pong_lat_max_us": 49,
+    "hb_count": 3613,
+    "hb_first_ms": 1039,
+    "hb_last_ms": 3613039
+  }
+}
