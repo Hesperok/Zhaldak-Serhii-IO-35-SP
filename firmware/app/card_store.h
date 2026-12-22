@@ -32,6 +32,7 @@ typedef struct {
   uint8_t active_slot;
   uint8_t damaged_slots;
   ExposureRecord last;
+  uint8_t io_buf[512]; /* Single reusable sector buffer: avoids 1 KB stack frames */
 } StoreState;
 
 uint32_t lux_crc32(const uint8_t *data, unsigned len);

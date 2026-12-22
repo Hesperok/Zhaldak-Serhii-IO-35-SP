@@ -1,9 +1,159 @@
 #include "stand.h"
 #include "main.h"
 
-extern I2C_HandleTypeDef hi2c1;
+extern UART_HandleTypeDef huart2;
 static ADC_HandleTypeDef adc;
 
+/* ---------- TIM3 1 MHz free-running microsecond counter ---------- */
+static volatile uint32_t g_tim3_hi = 0u;
+
+void perf_timer_init(void) {
+  __HAL_RCC_TIM3_CLK_ENABLE();
+  TIM3->CR1 = 0u;
+  TIM3->PSC = 47u; /* 48 MHz / (47 + 1) = 1 MHz -> 1 us/tick */
+  TIM3->ARR = 0xFFFFu;
+  TIM3->EGR = TIM_EGR_UG;
+  TIM3->SR = 0u;
+  TIM3->DIER = TIM_DIER_UIE;
+  g_tim3_hi = 0u;
+  NVIC_SetPriority(TIM3_IRQn, 1u);
+  NVIC_EnableIRQ(TIM3_IRQn);
+  TIM3->CR1 = TIM_CR1_CEN;
+}
+
+void TIM3_IRQHandler(void) {
+  if (TIM3->SR & TIM_SR_UIF) {
+    TIM3->SR = ~TIM_SR_UIF;
+    g_tim3_hi++;
+  }
+}
+
+uint64_t perf_us64(void) {
+  uint32_t hi1, hi2, lo;
+  do {
+    hi1 = g_tim3_hi;
+    lo = TIM3->CNT;
+    if ((TIM3->SR & TIM_SR_UIF) && lo < 0x8000u)
+      hi1++;
+    hi2 = g_tim3_hi;
+  } while (hi1 != hi2 && !(TIM3->SR & TIM_SR_UIF));
+  return ((uint64_t)hi1 << 16) | lo;
+}
+
+uint32_t perf_us(void) { return (uint32_t)perf_us64(); }
+
+/* ---------- Interrupt-driven USART2 RX ring buffer ---------- */
+enum { RX_RING_SIZE = 128u };
+static volatile uint8_t g_rx_ring[RX_RING_SIZE];
+static volatile uint16_t g_rx_head = 0u;
+static volatile uint16_t g_rx_tail = 0u;
+static volatile uint32_t g_uart_ore = 0u;
+static volatile uint32_t g_uart_drop = 0u;
+static volatile uint32_t g_uart_eol_us = 0u;
+
+void USART2_IRQHandler(void) {
+  uint32_t isr = USART2->ISR;
+  if (isr & USART_ISR_ORE) {
+    USART2->ICR = USART_ICR_ORECF;
+    g_uart_ore++;
+  }
+  if (isr & (USART_ISR_FE | USART_ISR_NE | USART_ISR_PE)) {
+    USART2->ICR = USART_ICR_FECF | USART_ICR_NECF | USART_ICR_PECF;
+  }
+  if (isr & USART_ISR_RXNE_RXFNE) {
+    uint8_t b = (uint8_t)USART2->RDR;
+    uint16_t next = (uint16_t)((g_rx_head + 1u) % RX_RING_SIZE);
+    if (next == g_rx_tail) {
+      g_uart_drop++;
+    } else {
+      g_rx_ring[g_rx_head] = b;
+      g_rx_head = next;
+      if (b == '\n' || b == '\r')
+        g_uart_eol_us = perf_us();
+    }
+  }
+}
+
+bool uart_rx_pop(uint8_t *out) {
+  if (g_rx_tail == g_rx_head)
+    return false;
+  *out = g_rx_ring[g_rx_tail];
+  g_rx_tail = (uint16_t)((g_rx_tail + 1u) % RX_RING_SIZE);
+  return true;
+}
+
+uint32_t uart_rx_ore_count(void) { return g_uart_ore; }
+uint32_t uart_rx_drop_count(void) { return g_uart_drop; }
+uint32_t uart_last_eol_us(void) { return g_uart_eol_us; }
+void uart_reset_err_counts(void) {
+  g_uart_ore = 0u;
+  g_uart_drop = 0u;
+}
+
+/* ---------- EXTI1 button falling-edge timestamp ---------- */
+static volatile uint32_t g_btn_edge_us = 0u;
+static volatile uint8_t g_btn_edge_armed = 0u;
+
+void EXTI0_1_IRQHandler(void) {
+  if (EXTI->FPR1 & EXTI_FPR1_FPIF1) {
+    EXTI->FPR1 = EXTI_FPR1_FPIF1;
+    if (!g_btn_edge_armed) {
+      g_btn_edge_us = perf_us();
+      g_btn_edge_armed = 1u;
+    }
+  }
+}
+
+bool btn_irq_take(uint32_t *edge_us) {
+  if (!g_btn_edge_armed)
+    return false;
+  if (edge_us)
+    *edge_us = g_btn_edge_us;
+  g_btn_edge_armed = 0u;
+  return true;
+}
+
+uint32_t btn_irq_edge_us(void) { return g_btn_edge_us; }
+
+void stand_irq_init(void) {
+  /* Enable USART2 RXNE interrupt */
+  USART2->ICR = USART_ICR_ORECF | USART_ICR_FECF | USART_ICR_NECF | USART_ICR_PECF;
+  USART2->CR1 |= USART_CR1_RXNEIE_RXFNEIE;
+  NVIC_SetPriority(USART2_IRQn, 2u);
+  NVIC_EnableIRQ(USART2_IRQn);
+
+  /* Enable EXTI1 (PA1 falling edge) */
+  EXTI->FPR1 = EXTI_FPR1_FPIF1;
+  NVIC_SetPriority(EXTI0_1_IRQn, 2u);
+  NVIC_EnableIRQ(EXTI0_1_IRQn);
+}
+
+/* ---------- Stack painting (MSP) ---------- */
+extern uint32_t _estack;
+extern uint32_t _Min_Stack_Size;
+#define STACK_PATTERN 0xDEADBEEFu
+
+static uint32_t *stack_bottom(void) {
+  return (uint32_t *)((uintptr_t)&_estack - (uintptr_t)&_Min_Stack_Size);
+}
+
+void stack_paint(void) {
+  uint32_t *p = stack_bottom();
+  uint32_t *sp = (uint32_t *)(uintptr_t)__get_MSP();
+  while (p < sp - 16)
+    *p++ = STACK_PATTERN;
+}
+
+uint32_t stack_used_bytes(void) {
+  uint32_t *p = stack_bottom();
+  while (p < &_estack && *p == STACK_PATTERN)
+    p++;
+  return (uint32_t)((uintptr_t)&_estack - (uintptr_t)p);
+}
+
+uint32_t stack_total_bytes(void) { return (uint32_t)(uintptr_t)&_Min_Stack_Size; }
+
+/* ---------- SPI1 (PB3/PB4/PB5 AF0, PA4 CS#) ---------- */
 static void spi_select(bool low) {
   if (low)
     GPIOA->BRR = GPIO_PIN_4;
@@ -14,7 +164,6 @@ static void spi_select(bool low) {
 static void spi_set_fast(bool enable) {
   SPI1->CR1 &= ~SPI_CR1_SPE;
   uint32_t cr1 = SPI1->CR1 & ~SPI_CR1_BR_Msk;
-  /* 48 MHz / 128 = 375 kHz for SD init; 48 MHz / 16 = 3 MHz operational */
   cr1 |= enable ? (3u << SPI_CR1_BR_Pos) : (6u << SPI_CR1_BR_Pos);
   SPI1->CR1 = cr1 | SPI_CR1_SPE;
 }
@@ -31,7 +180,6 @@ static uint8_t spi_transfer(uint8_t tx) {
 int stand_init(void) {
   __HAL_RCC_ADC_CLK_ENABLE();
   __HAL_RCC_SPI1_CLK_ENABLE();
-  HAL_I2C_DeInit(&hi2c1);
 
   /* PB8/PB9: open-drain GPIO release I2C for BMP180 */
   GPIOB->BRR = GPIO_PIN_8 | GPIO_PIN_9;
@@ -46,9 +194,9 @@ int stand_init(void) {
   GPIO_InitTypeDef pin = {.Pin = GPIO_PIN_0, .Mode = GPIO_MODE_ANALOG};
   HAL_GPIO_Init(GPIOA, &pin);
 
-  /* PA1: sample button, active low */
+  /* PA1: sample button, active low, falling-edge EXTI1 for latency timestamp */
   pin.Pin = GPIO_PIN_1;
-  pin.Mode = GPIO_MODE_INPUT;
+  pin.Mode = GPIO_MODE_IT_FALLING;
   pin.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOA, &pin);
 

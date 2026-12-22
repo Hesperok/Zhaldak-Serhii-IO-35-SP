@@ -1,4 +1,5 @@
 #include "card_store.h"
+#include "luxdose.h"
 #include "optics.h"
 #include "sd_spi.h"
 #include <assert.h>
@@ -413,11 +414,102 @@ static void test_sd_spi_and_store(void) {
   assert(sd_read_sector(&card, STORE_SLOT_A_LBA, buf) == 7);
 }
 
+static void test_luxdose_exposure_logic(void) {
+  LuxApp app;
+  StoreState st = {.has_valid = true, .last = {.specimen_id = 4u}};
+  lux_init(&app, &st);
+  assert(app.mode == LUX_IDLE && app.specimen_id == 4u);
+  assert(strcmp(lux_mode_str(app.mode), "IDLE") == 0);
+
+  /* Fresh temperature 24.0 C */
+  lux_on_temp(&app, 240, 0, 1000u);
+  assert(lux_open(&app, 1000u));
+  assert(app.mode == LUX_ACTIVE && app.specimen_id == 5u);
+  assert(!lux_open(&app, 1020u)); /* already active */
+
+  /* FR-04 exact acceptance criterion: 500 permille * 2000 ms = 1,000,000 */
+  /* raw=2048 -> 500 permille */
+  uint32_t t = 1000u;
+  for (unsigned i = 0; i < 100u; i++) {
+    t += 20u;
+    if (i == 50u)
+      lux_on_temp(&app, 260, 0, t);
+    assert(!lux_on_light(&app, 2048u, 0, t));
+  }
+  assert(app.dose_pms == 1000000u);
+  assert(app.valid_ms == 2000u && app.skip_ms == 0u);
+  assert(app.temp_min_dc == 240 && app.temp_max_dc == 260);
+  assert(lux_remaining_pms(&app) == 29000000u);
+
+  /* Pause does not add valid_ms or skip_ms */
+  assert(lux_pause(&app));
+  assert(strcmp(lux_mode_str(app.mode), "PAUSED") == 0);
+  (void)lux_on_light(&app, 0u, 0, t + 500u);
+  assert(app.dose_pms == 1000000u && app.valid_ms == 2000u && app.skip_ms == 0u);
+  assert(lux_resume(&app, t + 600u));
+
+  /* FR-05: gap > 40 ms counted in skip_ms, auto-recovers on next <= 40 ms */
+  t += 600u;
+  lux_on_temp(&app, 230, 0, t);
+  assert(!lux_on_light(&app, 0u, 0, t + 100u)); /* dt=100 > 40 */
+  assert(app.skip_ms == 100u && app.temp_min_dc == 230);
+  t += 100u;
+  assert(!lux_on_light(&app, 0u, 1, t + 20u)); /* ADC error */
+  assert(app.skip_ms == 120u);
+  t += 20u;
+  lux_on_temp(&app, 0, 3, t); /* BMP error */
+  assert(!lux_on_light(&app, 0u, 0, t + 20u));
+  assert(app.skip_ms == 140u);
+  t += 20u;
+  lux_on_temp(&app, 240, 0, t); /* BMP recovers */
+  /* Reach budget 30,000,000 with bright raw=0 (1000 permille) */
+  bool hit = false;
+  for (unsigned i = 0; i < 1500u && !hit; i++) {
+    t += 20u;
+    if (i % 40u == 0u)
+      lux_on_temp(&app, 240, 0, t);
+    hit = lux_on_light(&app, 0u, 0, t);
+  }
+  assert(hit && app.budget_reached && lux_remaining_pms(&app) == 0u);
+
+  /* Close specimen & verify record */
+  bool closed = false;
+  ExposureRecord rec = {0};
+  assert(lux_toggle_button(&app, t, &closed, &rec));
+  assert(closed && app.mode == LUX_IDLE);
+  assert(rec.specimen_id == 5u && rec.dose_permille_ms >= LUX_BUDGET_PMS &&
+         rec.flags == 3u);
+
+  /* Re-open via button resets budget_reached */
+  assert(lux_toggle_button(&app, 0xFFFFFFF0u, &closed, &rec));
+  assert(!closed && app.mode == LUX_ACTIVE && !app.budget_reached);
+  /* Verify uint32_t tick wraparound integration */
+  lux_on_temp(&app, 240, 0, 0xFFFFFFF0u);
+  assert(!lux_on_light(&app, 2048u, 0, 0x00000004u)); /* dt = 20 ms across wrap */
+  assert(app.valid_ms == 20u && app.dose_pms == 10000u);
+
+  /* FR-07 command parser */
+  assert(lux_parse_cmd("STATUS") == CMD_STATUS);
+  assert(lux_parse_cmd("OPEN") == CMD_OPEN);
+  assert(lux_parse_cmd("CLOSE") == CMD_CLOSE);
+  assert(lux_parse_cmd("PAUSE") == CMD_PAUSE);
+  assert(lux_parse_cmd("RESUME") == CMD_RESUME);
+  assert(lux_parse_cmd("LAST") == CMD_LAST);
+  assert(lux_parse_cmd("EXPORT") == CMD_EXPORT);
+  assert(lux_parse_cmd("STATS") == CMD_STATS);
+  assert(lux_parse_cmd("MEM") == CMD_MEM);
+  assert(lux_parse_cmd("PING") == CMD_PING);
+  assert(lux_parse_cmd("RSTSTAT") == CMD_RSTSTAT);
+  assert(lux_parse_cmd("NOPE") == CMD_BAD);
+  assert(lux_parse_cmd("") == CMD_NONE);
+}
+
 int main(void) {
   test_bmp180_datasheet_and_vcd();
   test_ldr_filter_and_units();
   test_key_debounce();
   test_sd_spi_and_store();
-  printf("ALL HOST TESTS PASSED (4 suites)\n");
+  test_luxdose_exposure_logic();
+  printf("ALL HOST TESTS PASSED (5 suites)\n");
   return 0;
 }

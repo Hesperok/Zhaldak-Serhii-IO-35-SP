@@ -27,7 +27,8 @@ test: check-deps
 	mkdir -p tests/build
 	$(HOST_CC) -std=c11 -Wall -Wextra -Werror -O0 -g --coverage \
 		-Ifirmware/sensors -Ifirmware/app \
-		firmware/sensors/optics.c firmware/sensors/sd_spi.c firmware/app/card_store.c \
+		firmware/sensors/optics.c firmware/sensors/sd_spi.c \
+		firmware/app/card_store.c firmware/app/luxdose.c \
 		tests/test_luxdose.c -o tests/build/test_luxdose
 	./tests/build/test_luxdose
 

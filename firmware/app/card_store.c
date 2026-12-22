@@ -84,7 +84,6 @@ static bool sector_is_blank(const uint8_t sector[512]) {
 }
 
 int store_load(const BlockDev *dev, StoreState *state) {
-  uint8_t buf[512];
   ExposureRecord a = {0}, b = {0};
   bool ok_a = false, ok_b = false;
   state->has_valid = false;
@@ -92,16 +91,16 @@ int store_load(const BlockDev *dev, StoreState *state) {
   state->damaged_slots = 0u;
   memset(&state->last, 0, sizeof state->last);
 
-  int rc_a = dev->read_sector(dev->ctx, STORE_SLOT_A_LBA, buf);
+  int rc_a = dev->read_sector(dev->ctx, STORE_SLOT_A_LBA, state->io_buf);
   if (rc_a == 0) {
-    ok_a = store_decode_sector(buf, &a);
-    if (!ok_a && !sector_is_blank(buf))
+    ok_a = store_decode_sector(state->io_buf, &a);
+    if (!ok_a && !sector_is_blank(state->io_buf))
       state->damaged_slots++;
   }
-  int rc_b = dev->read_sector(dev->ctx, STORE_SLOT_B_LBA, buf);
+  int rc_b = dev->read_sector(dev->ctx, STORE_SLOT_B_LBA, state->io_buf);
   if (rc_b == 0) {
-    ok_b = store_decode_sector(buf, &b);
-    if (!ok_b && !sector_is_blank(buf))
+    ok_b = store_decode_sector(state->io_buf, &b);
+    if (!ok_b && !sector_is_blank(state->io_buf))
       state->damaged_slots++;
   }
   if (rc_a != 0 && rc_b != 0)
@@ -121,25 +120,24 @@ int store_load(const BlockDev *dev, StoreState *state) {
 
 int store_commit(const BlockDev *dev, StoreState *state,
                  const ExposureRecord *rec) {
-  uint8_t buf[512];
-  uint8_t verify[512];
   ExposureRecord next = *rec;
   next.seq = state->has_valid ? (state->last.seq + 1u) : 1u;
-  uint8_t target_slot = state->has_valid ? (uint8_t)(state->active_slot ^ 1u)
-                                         : 0u;
+  uint8_t target_slot =
+      state->has_valid ? (uint8_t)(state->active_slot ^ 1u) : 0u;
   uint32_t lba = target_slot == 0u ? STORE_SLOT_A_LBA : STORE_SLOT_B_LBA;
 
-  store_encode_sector(&next, buf);
-  int rc = dev->write_sector(dev->ctx, lba, buf);
+  store_encode_sector(&next, state->io_buf);
+  uint32_t expected_crc = lux_crc32(state->io_buf, 508u);
+  int rc = dev->write_sector(dev->ctx, lba, state->io_buf);
   if (rc != 0)
     return rc;
 
-  rc = dev->read_sector(dev->ctx, lba, verify);
+  rc = dev->read_sector(dev->ctx, lba, state->io_buf);
   if (rc != 0)
     return rc;
   ExposureRecord check = {0};
-  if (!store_decode_sector(verify, &check) || check.seq != next.seq ||
-      memcmp(buf, verify, 512u) != 0)
+  if (!store_decode_sector(state->io_buf, &check) || check.seq != next.seq ||
+      lux_crc32(state->io_buf, 508u) != expected_crc)
     return -1;
 
   state->has_valid = true;
