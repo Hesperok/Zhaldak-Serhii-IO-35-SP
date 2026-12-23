@@ -1,0 +1,57 @@
+{
+  "TORN.uart": {
+    "boot": {
+      "arch": "freertos",
+      "lab": "4",
+      "tick_hz": "1000",
+      "hclk": "48000000",
+      "adc_us": "30103",
+      "bmp_us": "38657",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "17",
+      "dmg": "1",
+      "heap_free": "2560"
+    },
+    "stats": {},
+    "jitter": {},
+    "mem": {},
+    "load_uart": {},
+    "last": {
+      "ok": "1",
+      "slot": "1",
+      "dmg": "1",
+      "seq": "18",
+      "id": "18",
+      "dose": "1198260",
+      "valid": "1585",
+      "skip": "0",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "0"
+    },
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 0,
+    "pong_lat_max_us": 0,
+    "hb_count": 6,
+    "hb_first_ms": 1053,
+    "hb_last_ms": 6053
+  },
+  "TORN.vcd": {
+    "vcd_end_ms": 7041.634,
+    "adc_n": 349,
+    "adc_min_us": 19980.6,
+    "adc_avg_us": 20064.0,
+    "adc_max_us": 42510.4,
+    "adc_missed_gt25ms": 1,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 1,
+    "store_max_us": 4209.5
+  }
+}

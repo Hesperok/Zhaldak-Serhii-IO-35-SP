@@ -1,0 +1,120 @@
+{
+  "FLOOD.uart": {
+    "boot": {},
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "189",
+        "min_us": "506",
+        "avg_us": "532",
+        "max_us": "1133"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "8",
+        "min_us": "951",
+        "avg_us": "1338",
+        "max_us": "1727"
+      },
+      "key": {
+        "name": "key",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "34",
+        "min_us": "142",
+        "avg_us": "3162",
+        "max_us": "8863"
+      },
+      "store": {
+        "name": "store",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "export": {
+        "name": "export",
+        "n": "1",
+        "min_us": "339025",
+        "avg_us": "339025",
+        "max_us": "339025"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "34",
+        "min_us": "161",
+        "avg_us": "42398",
+        "max_us": "98472"
+      },
+      "isr_task": {
+        "name": "isr_task",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "bus_wait": {
+        "name": "bus_wait",
+        "n": "8",
+        "min_us": "20",
+        "avg_us": "20",
+        "max_us": "20"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "190",
+      "min_us": "-90",
+      "max_us": "91",
+      "missed": "0",
+      "hist": "190,0,0,0,0"
+    },
+    "mem": {
+      "stack_used": 480,
+      "stack_total": 512
+    },
+    "load_uart": {
+      "tick_hz": "1000",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "0",
+      "store_err": "0",
+      "q_lost": "0"
+    },
+    "last": {},
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 33,
+    "pong_lat_max_us": 98472,
+    "hb_count": 8,
+    "hb_first_ms": 1045,
+    "hb_last_ms": 8045
+  },
+  "FLOOD.vcd": {
+    "vcd_end_ms": 9081.77,
+    "adc_n": 451,
+    "adc_min_us": 19910.7,
+    "adc_avg_us": 20049.4,
+    "adc_max_us": 42495.5,
+    "adc_missed_gt25ms": 1,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 0,
+    "store_max_us": 0
+  }
+}

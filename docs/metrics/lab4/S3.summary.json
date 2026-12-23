@@ -1,0 +1,222 @@
+{
+  "S3.uart": {
+    "boot": {
+      "arch": "freertos",
+      "lab": "4",
+      "tick_hz": "1000",
+      "hclk": "48000000",
+      "adc_us": "21759",
+      "bmp_us": "30283",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "0",
+      "dmg": "0",
+      "heap_free": "2560"
+    },
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "2426",
+        "min_us": "507",
+        "avg_us": "574",
+        "max_us": "1141"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "98",
+        "min_us": "950",
+        "avg_us": "2243",
+        "max_us": "33802"
+      },
+      "key": {
+        "name": "key",
+        "n": "33",
+        "min_us": "4659",
+        "avg_us": "6507",
+        "max_us": "12101"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "63",
+        "min_us": "142",
+        "avg_us": "4990",
+        "max_us": "21262"
+      },
+      "store": {
+        "name": "store",
+        "n": "17",
+        "min_us": "49708",
+        "avg_us": "52201",
+        "max_us": "62018"
+      },
+      "export": {
+        "name": "export",
+        "n": "24",
+        "min_us": "244846",
+        "avg_us": "269435",
+        "max_us": "326465"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "33",
+        "min_us": "19217",
+        "avg_us": "19770",
+        "max_us": "20196"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "63",
+        "min_us": "163",
+        "avg_us": "2070",
+        "max_us": "21243"
+      },
+      "isr_task": {
+        "name": "isr_task",
+        "n": "34",
+        "min_us": "67",
+        "avg_us": "88",
+        "max_us": "137"
+      },
+      "bus_wait": {
+        "name": "bus_wait",
+        "n": "98",
+        "min_us": "19",
+        "avg_us": "921",
+        "max_us": "32871"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "2428",
+      "min_us": "-17585",
+      "max_us": "22834",
+      "missed": "3",
+      "hist": "2414,2,3,3,6"
+    },
+    "mem": {
+      "stack_used": 480,
+      "stack_total": 512
+    },
+    "load_uart": {
+      "tick_hz": "1000",
+      "ore": "0",
+      "drop": "0",
+      "bad": "5",
+      "bmp_err": "0",
+      "store_err": "0",
+      "q_lost": "0"
+    },
+    "last": {
+      "ok": "1",
+      "slot": "0",
+      "dmg": "0",
+      "seq": "17",
+      "id": "17",
+      "dose": "822528",
+      "valid": "1088",
+      "skip": "0",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "0"
+    },
+    "evt_count": 34,
+    "evts": [
+      {
+        "t_us": "1515092",
+        "name": "btn_open",
+        "id": "1",
+        "lat_us": "19402"
+      },
+      {
+        "t_us": "2615142",
+        "name": "btn_close",
+        "id": "1",
+        "dose": "824040",
+        "lat_us": "19379",
+        "commit": "0",
+        "seq": "0"
+      },
+      {
+        "t_us": "3715046",
+        "name": "btn_open",
+        "id": "2",
+        "lat_us": "19357"
+      },
+      {
+        "t_us": "4815101",
+        "name": "btn_close",
+        "id": "2",
+        "dose": "824040",
+        "lat_us": "19334",
+        "commit": "0",
+        "seq": "1"
+      },
+      {
+        "t_us": "5915006",
+        "name": "btn_open",
+        "id": "3",
+        "lat_us": "19311"
+      },
+      {
+        "t_us": "7015057",
+        "name": "btn_close",
+        "id": "3",
+        "dose": "824040",
+        "lat_us": "19288",
+        "commit": "0",
+        "seq": "2"
+      },
+      {
+        "t_us": "8114963",
+        "name": "btn_open",
+        "id": "4",
+        "lat_us": "19265"
+      },
+      {
+        "t_us": "9215017",
+        "name": "btn_close",
+        "id": "4",
+        "dose": "824040",
+        "lat_us": "19242",
+        "commit": "0",
+        "seq": "3"
+      },
+      {
+        "t_us": "10315337",
+        "name": "btn_open",
+        "id": "5",
+        "lat_us": "19217"
+      },
+      {
+        "t_us": "11415968",
+        "name": "btn_close",
+        "id": "5",
+        "dose": "824040",
+        "lat_us": "20196",
+        "commit": "0",
+        "seq": "4"
+      }
+    ],
+    "pong_count": 24,
+    "pong_lat_max_us": 1051,
+    "hb_count": 55,
+    "hb_first_ms": 1045,
+    "hb_last_ms": 55044
+  },
+  "S3.vcd": {
+    "vcd_end_ms": 55649.248,
+    "adc_n": 2780,
+    "adc_min_us": 2414.3,
+    "adc_avg_us": 20007.7,
+    "adc_max_us": 42834.9,
+    "adc_missed_gt25ms": 4,
+    "key_to_evt_n": 34,
+    "key_to_evt_min_us": 19226.4,
+    "key_to_evt_avg_us": 19768.9,
+    "key_to_evt_max_us": 20205.1,
+    "store_n": 17,
+    "store_max_us": 4998.8
+  }
+}

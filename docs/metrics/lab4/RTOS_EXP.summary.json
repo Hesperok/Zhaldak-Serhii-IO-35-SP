@@ -1,0 +1,148 @@
+{
+  "RTOS_EXP.uart": {
+    "boot": {
+      "arch": "freertos",
+      "lab": "4",
+      "tick_hz": "1000",
+      "hclk": "48000000",
+      "adc_us": "21759",
+      "bmp_us": "30283",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "0",
+      "dmg": "0",
+      "heap_free": "2560"
+    },
+    "stats": {
+      "ctx_sw": {
+        "name": "ctx_sw",
+        "n": "32",
+        "min_us": "81",
+        "avg_us": "82",
+        "max_us": "112"
+      },
+      "isr_task": {
+        "name": "isr_task",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "tick_hook": {
+        "name": "tick_hook",
+        "n": "1051",
+        "min_us": "5",
+        "avg_us": "5",
+        "max_us": "6"
+      },
+      "bus_wait": {
+        "name": "bus_wait",
+        "n": "26",
+        "min_us": "19",
+        "avg_us": "19",
+        "max_us": "20"
+      },
+      "ldr": {
+        "name": "ldr",
+        "n": "640",
+        "min_us": "497",
+        "avg_us": "540",
+        "max_us": "581"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "26",
+        "min_us": "951",
+        "avg_us": "1337",
+        "max_us": "1731"
+      },
+      "key": {
+        "name": "key",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "6",
+        "min_us": "1195",
+        "avg_us": "144332",
+        "max_us": "577557"
+      },
+      "store": {
+        "name": "store",
+        "n": "4",
+        "min_us": "48402",
+        "avg_us": "48605",
+        "max_us": "49149"
+      },
+      "export": {
+        "name": "export",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "6",
+        "min_us": "190",
+        "avg_us": "225",
+        "max_us": "286"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "641",
+      "min_us": "-19397",
+      "max_us": "486133",
+      "missed": "3",
+      "hist": "601,0,0,1,39"
+    },
+    "mem": {
+      "stack_used": 480,
+      "stack_total": 512
+    },
+    "load_uart": {
+      "tick_hz": "1000",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "0",
+      "store_err": "0",
+      "q_lost": "12"
+    },
+    "last": {},
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 0,
+    "pong_lat_max_us": 0,
+    "hb_count": 18,
+    "hb_first_ms": 1045,
+    "hb_last_ms": 18045
+  },
+  "RTOS_EXP.vcd": {
+    "vcd_end_ms": 19116.251,
+    "adc_n": 953,
+    "adc_min_us": 603.0,
+    "adc_avg_us": 20023.2,
+    "adc_max_us": 506136.5,
+    "adc_missed_gt25ms": 4,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 4,
+    "store_max_us": 4188.3
+  }
+}

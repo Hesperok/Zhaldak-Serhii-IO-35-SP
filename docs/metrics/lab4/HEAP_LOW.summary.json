@@ -1,0 +1,31 @@
+{
+  "HEAP_LOW.uart": {
+    "boot": {},
+    "stats": {},
+    "jitter": {},
+    "mem": {},
+    "load_uart": {},
+    "last": {},
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 0,
+    "pong_lat_max_us": 0,
+    "hb_count": 0,
+    "hb_first_ms": 0,
+    "hb_last_ms": 0
+  },
+  "HEAP_LOW.vcd": {
+    "vcd_end_ms": 18616.636,
+    "adc_n": 0,
+    "adc_min_us": 0,
+    "adc_avg_us": 0,
+    "adc_max_us": 0,
+    "adc_missed_gt25ms": 0,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 0,
+    "store_max_us": 0
+  }
+}

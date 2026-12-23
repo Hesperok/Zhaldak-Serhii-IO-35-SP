@@ -1,0 +1,154 @@
+{
+  "S2_REHEARSAL.uart": {
+    "boot": {
+      "arch": "freertos",
+      "lab": "4",
+      "tick_hz": "1000",
+      "hclk": "48000000",
+      "adc_us": "21759",
+      "bmp_us": "30283",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "0",
+      "dmg": "0",
+      "heap_free": "2560"
+    },
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "9160",
+        "min_us": "497",
+        "avg_us": "601",
+        "max_us": "5628"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "366",
+        "min_us": "946",
+        "avg_us": "1429",
+        "max_us": "31626"
+      },
+      "key": {
+        "name": "key",
+        "n": "2",
+        "min_us": "4661",
+        "avg_us": "6249",
+        "max_us": "7837"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "6",
+        "min_us": "1200",
+        "avg_us": "7991",
+        "max_us": "13427"
+      },
+      "store": {
+        "name": "store",
+        "n": "1",
+        "min_us": "61740",
+        "avg_us": "61740",
+        "max_us": "61740"
+      },
+      "export": {
+        "name": "export",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "2",
+        "min_us": "19329",
+        "avg_us": "19579",
+        "max_us": "19829"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "6",
+        "min_us": "211",
+        "avg_us": "1281",
+        "max_us": "3418"
+      },
+      "isr_task": {
+        "name": "isr_task",
+        "n": "2",
+        "min_us": "84",
+        "avg_us": "84",
+        "max_us": "85"
+      },
+      "bus_wait": {
+        "name": "bus_wait",
+        "n": "366",
+        "min_us": "19",
+        "avg_us": "103",
+        "max_us": "30695"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "9162",
+      "min_us": "-17573",
+      "max_us": "21283",
+      "missed": "1",
+      "hist": "9157,0,2,1,2"
+    },
+    "mem": {
+      "stack_used": 480,
+      "stack_total": 512
+    },
+    "load_uart": {
+      "tick_hz": "1000",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "0",
+      "store_err": "0",
+      "q_lost": "0"
+    },
+    "last": {
+      "ok": "1",
+      "slot": "0",
+      "dmg": "0",
+      "seq": "1",
+      "id": "1",
+      "dose": "90710172",
+      "valid": "119987",
+      "skip": "0",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "1"
+    },
+    "evt_count": 3,
+    "evts": [
+      {
+        "t_us": "5015024",
+        "name": "btn_open",
+        "id": "1",
+        "lat_us": "19329"
+      },
+      {
+        "t_us": "44703632",
+        "name": "budget_hit",
+        "id": "1",
+        "dose": "30004884"
+      },
+      {
+        "t_us": "125015612",
+        "name": "btn_close",
+        "id": "1",
+        "dose": "90710172",
+        "lat_us": "19829",
+        "commit": "0",
+        "seq": "0"
+      }
+    ],
+    "pong_count": 2,
+    "pong_lat_max_us": 330,
+    "hb_count": 190,
+    "hb_first_ms": 1045,
+    "hb_last_ms": 190041
+  }
+}
