@@ -42,6 +42,13 @@ sensors/optics.c \
 sensors/sd_spi.c \
 app/card_store.c \
 app/luxdose.c \
+Middlewares/FreeRTOS/tasks.c \
+Middlewares/FreeRTOS/queue.c \
+Middlewares/FreeRTOS/list.c \
+Middlewares/FreeRTOS/stream_buffer.c \
+Middlewares/FreeRTOS/portable/GCC/ARM_CM0/port.c \
+Middlewares/FreeRTOS/portable/GCC/ARM_CM0/portasm.c \
+Middlewares/FreeRTOS/portable/MemMang/heap_4.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.c \
 Core/Src/main.c \
@@ -112,7 +119,8 @@ AS_DEFS =
 # C defines
 C_DEFS =  \
 -DUSE_HAL_DRIVER \
--DSTM32C031xx
+-DSTM32C031xx \
+-DUSE_FREERTOS $(EXTRA_DEFS)
 
 
 # AS includes
@@ -121,6 +129,8 @@ AS_INCLUDES =
 # C includes
 C_INCLUDES =  \
 -Iboard -Isensors -Iapp -ICore/Inc \
+-IMiddlewares/FreeRTOS/include \
+-IMiddlewares/FreeRTOS/portable/GCC/ARM_CM0 \
 -IDrivers/STM32C0xx_HAL_Driver/Inc \
 -IDrivers/STM32C0xx_HAL_Driver/Inc/Legacy \
 -IDrivers/CMSIS/Device/ST/STM32C0xx/Include \
@@ -199,3 +209,4 @@ clean:
 # *** EOF ***
 
 $(BUILD_DIR)/stm32c0xx_hal_flash_ex.o $(BUILD_DIR)/stm32c0xx_hal_pwr.o: CFLAGS += -Wno-unused-parameter
+$(BUILD_DIR)/port.o: CFLAGS += -Wno-unused-variable

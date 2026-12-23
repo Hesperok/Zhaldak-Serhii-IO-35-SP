@@ -51,6 +51,23 @@ static volatile uint32_t g_uart_ore = 0u;
 static volatile uint32_t g_uart_drop = 0u;
 static volatile uint32_t g_uart_eol_us = 0u;
 
+static void (*g_hook_btn)(uint32_t edge_us) = 0;
+static void (*g_hook_rx)(uint8_t byte, uint32_t now_us) = 0;
+
+void stand_set_isr_hooks(void (*on_btn)(uint32_t edge_us),
+                         void (*on_rx)(uint8_t byte, uint32_t now_us)) {
+  g_hook_btn = on_btn;
+  g_hook_rx = on_rx;
+}
+
+void stand_set_prio_pins(uint8_t prio) {
+  GPIOB->BSRR = (0x7UL << 16) | ((uint32_t)prio & 0x7u);
+}
+
+#ifdef USE_FREERTOS
+uint32_t HAL_GetTick(void) { return (uint32_t)(perf_us64() / 1000ull); }
+#endif
+
 void USART2_IRQHandler(void) {
   uint32_t isr = USART2->ISR;
   if (isr & USART_ISR_ORE) {
@@ -62,14 +79,19 @@ void USART2_IRQHandler(void) {
   }
   if (isr & USART_ISR_RXNE_RXFNE) {
     uint8_t b = (uint8_t)USART2->RDR;
-    uint16_t next = (uint16_t)((g_rx_head + 1u) % RX_RING_SIZE);
-    if (next == g_rx_tail) {
-      g_uart_drop++;
+    uint32_t now_us = perf_us();
+    if (b == '\n' || b == '\r')
+      g_uart_eol_us = now_us;
+    if (g_hook_rx) {
+      g_hook_rx(b, now_us);
     } else {
-      g_rx_ring[g_rx_head] = b;
-      g_rx_head = next;
-      if (b == '\n' || b == '\r')
-        g_uart_eol_us = perf_us();
+      uint16_t next = (uint16_t)((g_rx_head + 1u) % RX_RING_SIZE);
+      if (next == g_rx_tail) {
+        g_uart_drop++;
+      } else {
+        g_rx_ring[g_rx_head] = b;
+        g_rx_head = next;
+      }
     }
   }
 }
@@ -97,10 +119,13 @@ static volatile uint8_t g_btn_edge_armed = 0u;
 void EXTI0_1_IRQHandler(void) {
   if (EXTI->FPR1 & EXTI_FPR1_FPIF1) {
     EXTI->FPR1 = EXTI_FPR1_FPIF1;
+    uint32_t now_us = perf_us();
     if (!g_btn_edge_armed) {
-      g_btn_edge_us = perf_us();
+      g_btn_edge_us = now_us;
       g_btn_edge_armed = 1u;
     }
+    if (g_hook_btn)
+      g_hook_btn(now_us);
   }
 }
 

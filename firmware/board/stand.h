@@ -18,6 +18,9 @@ uint64_t perf_us64(void);
 
 /* Interrupt-driven UART RX ring & button edge timestamp */
 void stand_irq_init(void);
+void stand_set_isr_hooks(void (*on_btn)(uint32_t edge_us),
+                         void (*on_rx)(uint8_t byte, uint32_t now_us));
+void stand_set_prio_pins(uint8_t prio);
 bool uart_rx_pop(uint8_t *out);
 uint32_t uart_rx_ore_count(void);
 uint32_t uart_rx_drop_count(void);
