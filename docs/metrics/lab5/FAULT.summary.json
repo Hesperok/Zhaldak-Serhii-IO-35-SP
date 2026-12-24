@@ -1,0 +1,145 @@
+{
+  "FAULT.uart": {
+    "boot": {},
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "700",
+        "min_us": "353",
+        "avg_us": "378",
+        "max_us": "402"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "50",
+        "min_us": "22",
+        "avg_us": "653",
+        "max_us": "10479"
+      },
+      "key": {
+        "name": "key",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "6",
+        "min_us": "431",
+        "avg_us": "663",
+        "max_us": "1236"
+      },
+      "store": {
+        "name": "store",
+        "n": "1",
+        "min_us": "51590",
+        "avg_us": "51590",
+        "max_us": "51590"
+      },
+      "export": {
+        "name": "export",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "6",
+        "min_us": "220",
+        "avg_us": "2865",
+        "max_us": "15154"
+      },
+      "isr_task": {
+        "name": "isr_task",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "bus_wait": {
+        "name": "bus_wait",
+        "n": "50",
+        "min_us": "334",
+        "avg_us": "3162",
+        "max_us": "11005"
+      },
+      "rtc_max": {
+        "name": "rtc_max",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "tick_hook": {
+        "name": "tick_hook",
+        "n": "14049",
+        "min_us": "18",
+        "avg_us": "23",
+        "max_us": "153"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "702",
+      "min_us": "-15",
+      "max_us": "14",
+      "missed": "0",
+      "hist": "702,0,0,0,0"
+    },
+    "mem": {
+      "stack_used": 480,
+      "stack_total": 512
+    },
+    "load_uart": {
+      "tick_hz": "1000",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "32",
+      "store_err": "0"
+    },
+    "last": {
+      "ok": "1",
+      "slot": "0",
+      "dmg": "0",
+      "seq": "1",
+      "id": "1",
+      "dose": "5871852",
+      "valid": "7767",
+      "skip": "5040",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "2"
+    },
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 0,
+    "pong_lat_max_us": 0,
+    "hb_count": 18,
+    "hb_first_ms": 1032,
+    "hb_last_ms": 18032
+  },
+  "FAULT.vcd": {
+    "vcd_end_ms": 19641.93,
+    "adc_n": 980,
+    "adc_min_us": 19984.5,
+    "adc_avg_us": 20009.2,
+    "adc_max_us": 29455.6,
+    "adc_missed_gt25ms": 1,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 1,
+    "store_max_us": 4232.5
+  }
+}

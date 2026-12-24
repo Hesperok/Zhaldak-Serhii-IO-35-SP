@@ -1,0 +1,31 @@
+{
+  "FLOOD.uart": {
+    "boot": {},
+    "stats": {},
+    "jitter": {},
+    "mem": {},
+    "load_uart": {},
+    "last": {},
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 0,
+    "pong_lat_max_us": 0,
+    "hb_count": 3,
+    "hb_first_ms": 1032,
+    "hb_last_ms": 3032
+  },
+  "FLOOD.vcd": {
+    "vcd_end_ms": 8540.256,
+    "adc_n": 170,
+    "adc_min_us": 19926.6,
+    "adc_avg_us": 20055.3,
+    "adc_max_us": 29455.6,
+    "adc_missed_gt25ms": 1,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 0,
+    "store_max_us": 0
+  }
+}

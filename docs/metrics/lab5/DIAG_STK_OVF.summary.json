@@ -1,0 +1,44 @@
+{
+  "DIAG_STK_OVF.uart": {
+    "boot": {
+      "arch": "qpc",
+      "lab": "5",
+      "tick_hz": "1000",
+      "hclk": "48000000",
+      "adc_us": "21873",
+      "bmp_us": "30297",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "0",
+      "dmg": "0"
+    },
+    "stats": {},
+    "jitter": {},
+    "mem": {},
+    "load_uart": {},
+    "last": {},
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 0,
+    "pong_lat_max_us": 0,
+    "hb_count": 1,
+    "hb_first_ms": 1033,
+    "hb_last_ms": 1033
+  },
+  "DIAG_STK_OVF.vcd": {
+    "vcd_end_ms": 11639.971,
+    "adc_n": 81,
+    "adc_min_us": 19994.3,
+    "adc_avg_us": 20116.3,
+    "adc_max_us": 29450.2,
+    "adc_missed_gt25ms": 1,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 0,
+    "store_max_us": 0
+  }
+}

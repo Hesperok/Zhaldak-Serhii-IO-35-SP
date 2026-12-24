@@ -1,0 +1,211 @@
+{
+  "S3.uart": {
+    "boot": {},
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "2453",
+        "min_us": "352",
+        "avg_us": "391",
+        "max_us": "559"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "101",
+        "min_us": "919",
+        "avg_us": "1249",
+        "max_us": "1583"
+      },
+      "key": {
+        "name": "key",
+        "n": "32",
+        "min_us": "256",
+        "avg_us": "334",
+        "max_us": "403"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "63",
+        "min_us": "429",
+        "avg_us": "1624",
+        "max_us": "4290"
+      },
+      "store": {
+        "name": "store",
+        "n": "17",
+        "min_us": "51514",
+        "avg_us": "54715",
+        "max_us": "70443"
+      },
+      "export": {
+        "name": "export",
+        "n": "24",
+        "min_us": "228530",
+        "avg_us": "270768",
+        "max_us": "332173"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "32",
+        "min_us": "19652",
+        "avg_us": "20007",
+        "max_us": "20362"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "63",
+        "min_us": "218",
+        "avg_us": "2740",
+        "max_us": "9519"
+      },
+      "isr_task": {
+        "name": "isr_task",
+        "n": "33",
+        "min_us": "154",
+        "avg_us": "167",
+        "max_us": "205"
+      },
+      "bus_wait": {
+        "name": "bus_wait",
+        "n": "101",
+        "min_us": "2179",
+        "avg_us": "9682",
+        "max_us": "56986"
+      },
+      "rtc_max": {
+        "name": "rtc_max",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "tick_hook": {
+        "name": "tick_hook",
+        "n": "49104",
+        "min_us": "18",
+        "avg_us": "22",
+        "max_us": "91"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "2455",
+      "min_us": "-127",
+      "max_us": "146",
+      "missed": "0",
+      "hist": "2453,2,0,0,0"
+    },
+    "mem": {
+      "stack_used": 512,
+      "stack_total": 512
+    },
+    "load_uart": {
+      "tick_hz": "1000",
+      "ore": "0",
+      "drop": "0",
+      "bad": "5",
+      "bmp_err": "0",
+      "store_err": "0"
+    },
+    "last": {
+      "ok": "1",
+      "slot": "0",
+      "dmg": "0",
+      "seq": "17",
+      "id": "17",
+      "dose": "827820",
+      "valid": "1095",
+      "skip": "0",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "0"
+    },
+    "evt_count": 34,
+    "evts": [
+      {
+        "t_us": "1516501",
+        "name": "btn_open",
+        "id": "1",
+        "lat_us": "20408"
+      },
+      {
+        "t_us": "2616602",
+        "name": "btn_close",
+        "id": "1",
+        "lat_us": "20385",
+        "seq": "0"
+      },
+      {
+        "t_us": "3716456",
+        "name": "btn_open",
+        "id": "2",
+        "lat_us": "20362"
+      },
+      {
+        "t_us": "4816561",
+        "name": "btn_close",
+        "id": "2",
+        "lat_us": "20339",
+        "seq": "1"
+      },
+      {
+        "t_us": "5916416",
+        "name": "btn_open",
+        "id": "3",
+        "lat_us": "20316"
+      },
+      {
+        "t_us": "7016516",
+        "name": "btn_close",
+        "id": "3",
+        "lat_us": "20293",
+        "seq": "2"
+      },
+      {
+        "t_us": "8116373",
+        "name": "btn_open",
+        "id": "4",
+        "lat_us": "20270"
+      },
+      {
+        "t_us": "9216477",
+        "name": "btn_close",
+        "id": "4",
+        "lat_us": "20247",
+        "seq": "3"
+      },
+      {
+        "t_us": "10316324",
+        "name": "btn_open",
+        "id": "5",
+        "lat_us": "20224"
+      },
+      {
+        "t_us": "11416793",
+        "name": "btn_close",
+        "id": "5",
+        "lat_us": "20205",
+        "seq": "4"
+      }
+    ],
+    "pong_count": 24,
+    "pong_lat_max_us": 7204,
+    "hb_count": 56,
+    "hb_first_ms": 1032,
+    "hb_last_ms": 56031
+  },
+  "S3.vcd": {
+    "vcd_end_ms": 57025.166,
+    "adc_n": 2849,
+    "adc_min_us": 19872.2,
+    "adc_avg_us": 20002.9,
+    "adc_max_us": 29455.6,
+    "adc_missed_gt25ms": 1,
+    "key_to_evt_n": 34,
+    "key_to_evt_min_us": 19667.6,
+    "key_to_evt_avg_us": 20045.6,
+    "key_to_evt_max_us": 20423.6,
+    "store_n": 17,
+    "store_max_us": 4306.6
+  }
+}

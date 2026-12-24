@@ -1,0 +1,146 @@
+{
+  "DIAG_POOL1.uart": {
+    "boot": {
+      "arch": "qpc",
+      "lab": "5",
+      "tick_hz": "1000",
+      "hclk": "48000000",
+      "adc_us": "21870",
+      "bmp_us": "30295",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "0",
+      "dmg": "0"
+    },
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "447",
+        "min_us": "294",
+        "avg_us": "365",
+        "max_us": "395"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "16",
+        "min_us": "919",
+        "avg_us": "1245",
+        "max_us": "1571"
+      },
+      "key": {
+        "name": "key",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "2",
+        "min_us": "535",
+        "avg_us": "1624",
+        "max_us": "2713"
+      },
+      "store": {
+        "name": "store",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "export": {
+        "name": "export",
+        "n": "1",
+        "min_us": "202915",
+        "avg_us": "202915",
+        "max_us": "202915"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "3",
+        "min_us": "215",
+        "avg_us": "216",
+        "max_us": "219"
+      },
+      "isr_task": {
+        "name": "isr_task",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "bus_wait": {
+        "name": "bus_wait",
+        "n": "17",
+        "min_us": "1120",
+        "avg_us": "1427",
+        "max_us": "1772"
+      },
+      "rtc_max": {
+        "name": "rtc_max",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "tick_hook": {
+        "name": "tick_hook",
+        "n": "9025",
+        "min_us": "13",
+        "avg_us": "22",
+        "max_us": "85"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "450",
+      "min_us": "-62",
+      "max_us": "59",
+      "missed": "0",
+      "hist": "450,0,0,0,0"
+    },
+    "mem": {
+      "stack_used": 472,
+      "stack_total": 512
+    },
+    "load_uart": {
+      "tick_hz": "1000",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "0",
+      "store_err": "0"
+    },
+    "last": {},
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 1,
+    "pong_lat_max_us": 215,
+    "hb_count": 0,
+    "hb_first_ms": 0,
+    "hb_last_ms": 0
+  },
+  "DIAG_POOL1.vcd": {
+    "vcd_end_ms": 14031.583,
+    "adc_n": 699,
+    "adc_min_us": 19937.7,
+    "adc_avg_us": 20013.1,
+    "adc_max_us": 29452.5,
+    "adc_missed_gt25ms": 1,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 0,
+    "store_max_us": 0
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "S2_REHEARSAL.uart": {
+    "boot": {},
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "9179",
+        "min_us": "347",
+        "avg_us": "408",
+        "max_us": "613"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "369",
+        "min_us": "875",
+        "avg_us": "1248",
+        "max_us": "2877"
+      },
+      "key": {
+        "name": "key",
+        "n": "2",
+        "min_us": "269",
+        "avg_us": "337",
+        "max_us": "405"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "6",
+        "min_us": "429",
+        "avg_us": "1415",
+        "max_us": "3075"
+      },
+      "store": {
+        "name": "store",
+        "n": "1",
+        "min_us": "61371",
+        "avg_us": "61371",
+        "max_us": "61371"
+      },
+      "export": {
+        "name": "export",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "2",
+        "min_us": "19835",
+        "avg_us": "20085",
+        "max_us": "20335"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "6",
+        "min_us": "219",
+        "avg_us": "1373",
+        "max_us": "3575"
+      },
+      "isr_task": {
+        "name": "isr_task",
+        "n": "2",
+        "min_us": "159",
+        "avg_us": "180",
+        "max_us": "201"
+      },
+      "bus_wait": {
+        "name": "bus_wait",
+        "n": "369",
+        "min_us": "2175",
+        "avg_us": "6810",
+        "max_us": "55265"
+      },
+      "rtc_max": {
+        "name": "rtc_max",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "tick_hook": {
+        "name": "tick_hook",
+        "n": "183646",
+        "min_us": "18",
+        "avg_us": "22",
+        "max_us": "87"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "9181",
+      "min_us": "-18",
+      "max_us": "17",
+      "missed": "0",
+      "hist": "9181,0,0,0,0"
+    },
+    "mem": {
+      "stack_used": 512,
+      "stack_total": 512
+    },
+    "load_uart": {
+      "tick_hz": "1000",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "0",
+      "store_err": "0"
+    },
+    "last": {
+      "ok": "1",
+      "slot": "0",
+      "dmg": "0",
+      "seq": "1",
+      "id": "1",
+      "dose": "90714708",
+      "valid": "119993",
+      "skip": "0",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "1"
+    },
+    "evt_count": 3,
+    "evts": [
+      {
+        "t_us": "5016435",
+        "name": "btn_open",
+        "id": "1",
+        "lat_us": "20335"
+      },
+      {
+        "t_us": "44711422",
+        "name": "budget_hit",
+        "id": "1",
+        "dose": "30009420"
+      },
+      {
+        "t_us": "125016070",
+        "name": "btn_close",
+        "id": "1",
+        "lat_us": "19835",
+        "seq": "0"
+      }
+    ],
+    "pong_count": 2,
+    "pong_lat_max_us": 1247,
+    "hb_count": 192,
+    "hb_first_ms": 1032,
+    "hb_last_ms": 192029
+  }
+}

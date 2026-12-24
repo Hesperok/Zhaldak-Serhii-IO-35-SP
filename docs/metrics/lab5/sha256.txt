@@ -1,0 +1,2 @@
+802844d6d55968151a520198706692623660ec31950a444516559cba05d8391c  /Users/pliffdax/Projects/university/Study/Active/SP/Жалдак Сергій Денисович/src/Lab05/Work/frozen/firmware.elf
+96657d7eae143a2cf27ef43241fb21ae8b564063c10ace694cfa50f4abb9a84a  /Users/pliffdax/Projects/university/Study/Active/SP/Жалдак Сергій Денисович/src/Lab05/Work/frozen/firmware.hex

@@ -1,0 +1,44 @@
+{
+  "DIAG_LONG_RTC.uart": {
+    "boot": {
+      "arch": "qpc",
+      "lab": "5",
+      "tick_hz": "1000",
+      "hclk": "48000000",
+      "adc_us": "21870",
+      "bmp_us": "30293",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "0",
+      "dmg": "0"
+    },
+    "stats": {},
+    "jitter": {},
+    "mem": {},
+    "load_uart": {},
+    "last": {},
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 0,
+    "pong_lat_max_us": 0,
+    "hb_count": 0,
+    "hb_first_ms": 0,
+    "hb_last_ms": 0
+  },
+  "DIAG_LONG_RTC.vcd": {
+    "vcd_end_ms": 8574.956,
+    "adc_n": 25,
+    "adc_min_us": 19999.1,
+    "adc_avg_us": 20377.9,
+    "adc_max_us": 29452.8,
+    "adc_missed_gt25ms": 1,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 0,
+    "store_max_us": 0
+  }
+}

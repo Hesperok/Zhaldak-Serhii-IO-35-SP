@@ -1,0 +1,143 @@
+{
+  "BREAKPOINT.uart": {
+    "boot": {
+      "arch": "qpc",
+      "lab": "5",
+      "tick_hz": "1000",
+      "hclk": "48000000",
+      "adc_us": "21870",
+      "bmp_us": "30293",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "0",
+      "dmg": "0"
+    },
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "331",
+        "min_us": "377",
+        "avg_us": "395",
+        "max_us": "415"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "14",
+        "min_us": "875",
+        "avg_us": "1235",
+        "max_us": "1583"
+      },
+      "key": {
+        "name": "key",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "29",
+        "min_us": "493",
+        "avg_us": "1867",
+        "max_us": "4234"
+      },
+      "store": {
+        "name": "store",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "export": {
+        "name": "export",
+        "n": "14",
+        "min_us": "227934",
+        "avg_us": "231772",
+        "max_us": "241447"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "29",
+        "min_us": "196",
+        "avg_us": "1986",
+        "max_us": "6433"
+      },
+      "isr_task": {
+        "name": "isr_task",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "bus_wait": {
+        "name": "bus_wait",
+        "n": "14",
+        "min_us": "2179",
+        "avg_us": "7114",
+        "max_us": "13458"
+      },
+      "rtc_max": {
+        "name": "rtc_max",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "tick_hook": {
+        "name": "tick_hook",
+        "n": "6674",
+        "min_us": "18",
+        "avg_us": "24",
+        "max_us": "86"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "333",
+      "min_us": "-42",
+      "max_us": "40",
+      "missed": "0",
+      "hist": "333,0,0,0,0"
+    },
+    "mem": {},
+    "load_uart": {
+      "tick_hz": "1000",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "0",
+      "store_err": "0"
+    },
+    "last": {},
+    "evt_count": 0,
+    "evts": [],
+    "pong_count": 32,
+    "pong_lat_max_us": 6433,
+    "hb_count": 33,
+    "hb_first_ms": 1032,
+    "hb_last_ms": 33031
+  },
+  "BREAKPOINT.vcd": {
+    "vcd_end_ms": 34091.788,
+    "adc_n": 1702,
+    "adc_min_us": 19920.1,
+    "adc_avg_us": 20005.1,
+    "adc_max_us": 29455.6,
+    "adc_missed_gt25ms": 1,
+    "key_to_evt_n": 0,
+    "key_to_evt_min_us": 0,
+    "key_to_evt_avg_us": 0,
+    "key_to_evt_max_us": 0,
+    "store_n": 0,
+    "store_max_us": 0
+  }
+}
