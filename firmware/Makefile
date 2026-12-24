@@ -42,13 +42,22 @@ sensors/optics.c \
 sensors/sd_spi.c \
 app/card_store.c \
 app/luxdose.c \
+app/ao_lux.c \
 Middlewares/FreeRTOS/tasks.c \
 Middlewares/FreeRTOS/queue.c \
 Middlewares/FreeRTOS/list.c \
-Middlewares/FreeRTOS/stream_buffer.c \
 Middlewares/FreeRTOS/portable/GCC/ARM_CM0/port.c \
 Middlewares/FreeRTOS/portable/GCC/ARM_CM0/portasm.c \
-Middlewares/FreeRTOS/portable/MemMang/heap_4.c \
+Middlewares/qpc/src/qf/qep_hsm.c \
+Middlewares/qpc/src/qf/qf_act.c \
+Middlewares/qpc/src/qf/qf_defer.c \
+Middlewares/qpc/src/qf/qf_dyn.c \
+Middlewares/qpc/src/qf/qf_mem.c \
+Middlewares/qpc/src/qf/qf_ps.c \
+Middlewares/qpc/src/qf/qf_qact.c \
+Middlewares/qpc/src/qf/qf_qeq.c \
+Middlewares/qpc/src/qf/qf_time.c \
+Middlewares/qpc/ports/freertos/qf_port.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.c \
 Core/Src/main.c \
@@ -131,6 +140,8 @@ C_INCLUDES =  \
 -Iboard -Isensors -Iapp -ICore/Inc \
 -IMiddlewares/FreeRTOS/include \
 -IMiddlewares/FreeRTOS/portable/GCC/ARM_CM0 \
+-IMiddlewares/qpc/include \
+-IMiddlewares/qpc/ports/freertos \
 -IDrivers/STM32C0xx_HAL_Driver/Inc \
 -IDrivers/STM32C0xx_HAL_Driver/Inc/Legacy \
 -IDrivers/CMSIS/Device/ST/STM32C0xx/Include \
@@ -210,3 +221,4 @@ clean:
 
 $(BUILD_DIR)/stm32c0xx_hal_flash_ex.o $(BUILD_DIR)/stm32c0xx_hal_pwr.o: CFLAGS += -Wno-unused-parameter
 $(BUILD_DIR)/port.o: CFLAGS += -Wno-unused-variable
+$(BUILD_DIR)/qf_port.o $(BUILD_DIR)/ao_lux.o: CFLAGS += -Wno-unused-parameter -Wno-unused-const-variable

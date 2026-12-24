@@ -26,3 +26,7 @@
 - `docs/` — PRD, pinout, архітектура, записи аналізатора й звіти.
 
 Основа — SP-Boilerplate на базі [прикладу Wokwi](https://github.com/wokwi/stm32-hello-wokwi). Збережено проєкт CubeMX, драйвери ST, CMSIS та їхні ліцензії.
+
+## Залежності та ліцензії (ЛР4–ЛР5)
+- **FreeRTOS-Kernel V11.1.0** (`firmware/Middlewares/FreeRTOS/`, порт `GCC/ARM_CM0`, `configSUPPORT_STATIC_ALLOCATION=1`) — ліцензія MIT.
+- **QP/C v8.1.6** (`firmware/Middlewares/qpc/`, порт `freertos`, Quantum Leaps) — подвійна ліцензія GPLv3 / комерційна (`firmware/Middlewares/qpc/LICENSES/GPL-3.0-or-later.txt`), використовується в межах відкритого навчального проєкту на умовах GPLv3.
