@@ -438,14 +438,14 @@ int main(void) {
   QActive_setAttr(AO_Logger, TASK_NAME_ATTR, "Logger");
   QActive_setAttr(AO_Export, TASK_NAME_ATTR, "Export");
 
-  QActive_start(AO_Bus, 6U, l_busQSto, Q_DIM(l_busQSto), l_busStk,
-                sizeof(l_busStk), (void *)0);
-  QActive_start(AO_Sensor, 5U, l_sensorQSto, Q_DIM(l_sensorQSto), l_sensorStk,
+  QActive_start(AO_Sensor, 6U, l_sensorQSto, Q_DIM(l_sensorQSto), l_sensorStk,
                 sizeof(l_sensorStk), (void *)0);
-  QActive_start(AO_Controller, 4U, l_ctrlQSto, Q_DIM(l_ctrlQSto), l_ctrlStk,
+  QActive_start(AO_Controller, 5U, l_ctrlQSto, Q_DIM(l_ctrlQSto), l_ctrlStk,
                 sizeof(l_ctrlStk), (void *)0);
-  QActive_start(AO_Console, 3U, l_consoleQSto, Q_DIM(l_consoleQSto),
+  QActive_start(AO_Console, 4U, l_consoleQSto, Q_DIM(l_consoleQSto),
                 l_consoleStk, sizeof(l_consoleStk), (void *)0);
+  QActive_start(AO_Bus, 3U, l_busQSto, Q_DIM(l_busQSto), l_busStk,
+                sizeof(l_busStk), (void *)0);
   QActive_start(AO_Logger, 2U, l_loggerQSto, Q_DIM(l_loggerQSto), l_loggerStk,
                 sizeof(l_loggerStk), (void *)0);
   QActive_start(AO_Export, 1U, l_exportQSto, Q_DIM(l_exportQSto), l_exportStk,

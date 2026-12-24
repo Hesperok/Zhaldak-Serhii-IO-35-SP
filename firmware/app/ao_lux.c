@@ -651,7 +651,7 @@ static QState Logger_idle(LoggerAO *me, QEvt const *e) {
 #ifdef QP_DIAG_MUTEX
     uint32_t t0 = bsp_now_us();
     bsp_diag_mutex_take();
-    StoreState tmp = *bsp_store_state();
+    static StoreState tmp; tmp = *bsp_store_state();
     (void)bsp_sd_commit(&le->rec, &tmp);
     bsp_diag_mutex_give();
     bsp_stat_add(STAT_STORE, bsp_now_us() - t0);
@@ -715,7 +715,11 @@ static QState Logger_writing(LoggerAO *me, QEvt const *e) {
     BusDoneEvt const *d = Q_EVT_CAST(BusDoneEvt);
     BusDoneEvt *fwd = Q_NEW_X(BusDoneEvt, 2U, BUS_DONE_SIG);
     if (fwd) {
-      *fwd = *d;
+      fwd->op = d->op;
+      fwd->err = d->err;
+      fwd->temp_dc = d->temp_dc;
+      fwd->seq = d->seq;
+      fwd->wait_us = d->wait_us;
       (void)QACTIVE_POST_X(AO_Controller, &fwd->super, 1U, &me->super);
     }
     return Q_TRAN(&Logger_idle);
