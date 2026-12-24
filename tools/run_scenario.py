@@ -44,6 +44,9 @@ def drain_for(con, logf, dur_s: float, lines_out: list, stop_on=None):
     return False
 
 
+def fatal_seen(lines):
+    return any(("FATAL " in t or "Q_onError" in t) for _, t in lines)
+
 def latest_hb_ms(lines):
     for _, t in reversed(lines):
         m = re.search(r"\bHB ms=(\d+)", t)
@@ -67,7 +70,8 @@ def run_scenario(args):
             send_cmd(con, logf, "RSTSTAT")
             drain_for(con, logf, 0.5, lines)
             target_ms = latest_hb_ms(lines) + args.duration * 1000
-            while latest_hb_ms(lines) < target_ms:
+            wall_end = time.time() + max(90.0, args.duration * 2.5)
+            while latest_hb_ms(lines) < target_ms and time.time() < wall_end and not fatal_seen(lines):
                 drain_for(con, logf, 1.0, lines)
             for c in ("STATUS", "STATS", "MEM", "LAST", "TASKS", "STACK", "QSTAT"):
                 send_cmd(con, logf, c)
@@ -79,7 +83,8 @@ def run_scenario(args):
             start_hb = latest_hb_ms(lines)
             target_ms = start_hb + args.duration * 1000
             step = 0
-            while latest_hb_ms(lines) < target_ms:
+            wall_end = time.time() + max(90.0, args.duration * 2.5)
+            while latest_hb_ms(lines) < target_ms and time.time() < wall_end and not fatal_seen(lines):
                 # Trigger long EXPORT and immediately send PING + STATUS + bad cmd during EXPORT
                 send_cmd(con, logf, "EXPORT")
                 time.sleep(0.03)
@@ -112,7 +117,8 @@ def run_scenario(args):
         elif sc == "BOUNCE":
             send_cmd(con, logf, "RSTSTAT")
             target_ms = latest_hb_ms(lines) + 13500
-            while latest_hb_ms(lines) < target_ms:
+            wall_end = time.time() + max(90.0, args.duration * 2.5)
+            while latest_hb_ms(lines) < target_ms and time.time() < wall_end and not fatal_seen(lines):
                 drain_for(con, logf, 0.8, lines)
             for c in ("STATUS", "STATS", "MEM"):
                 send_cmd(con, logf, c)

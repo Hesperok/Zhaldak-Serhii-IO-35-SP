@@ -45,9 +45,9 @@ static BlockDev g_bdev = {sd_dev_read, sd_dev_write, &g_sd};
 #ifdef QP_DIAG_POOL1
 static QF_MPOOL_EL(SampleEvt) l_smlPoolSto[1];
 #else
-static QF_MPOOL_EL(SampleEvt) l_smlPoolSto[12];
+static QF_MPOOL_EL(SampleEvt) l_smlPoolSto[16];
 #endif
-static QF_MPOOL_EL(BusReqEvt) l_medPoolSto[10];
+static QF_MPOOL_EL(BusReqEvt) l_medPoolSto[20];
 static QF_MPOOL_EL(ExpStartEvt) l_lrgPoolSto[6];
 
 static QSubscrList l_subscrSto[MAX_PUB_SIG];
@@ -55,7 +55,7 @@ static QSubscrList l_subscrSto[MAX_PUB_SIG];
 static QEvtPtr l_busQSto[6];
 static QEvtPtr l_sensorQSto[6];
 static QEvtPtr l_ctrlQSto[8];
-static QEvtPtr l_consoleQSto[12];
+static QEvtPtr l_consoleQSto[16];
 static QEvtPtr l_loggerQSto[6];
 static QEvtPtr l_exportQSto[6];
 
@@ -348,7 +348,7 @@ void bsp_print_stats(void) {
 }
 
 void bsp_print_tasks_mem(void) {
-  TaskStatus_t st[8];
+  static TaskStatus_t st[8];
   uint32_t total_rt = 0U;
   UBaseType_t n = uxTaskGetSystemState(st, 8U, &total_rt);
   if (total_rt == 0U)
