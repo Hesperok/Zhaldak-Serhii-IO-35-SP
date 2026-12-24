@@ -1,0 +1,208 @@
+{
+  "S2.uart": {
+    "boot": {
+      "arch": "qpc",
+      "lab": "5",
+      "tick_hz": "1000",
+      "hclk": "48000000",
+      "adc_us": "21870",
+      "bmp_us": "30293",
+      "id": "55",
+      "berr": "0",
+      "sd": "0",
+      "load": "0",
+      "seq": "0",
+      "dmg": "0"
+    },
+    "stats": {
+      "ldr": {
+        "name": "ldr",
+        "n": "180467",
+        "min_us": "345",
+        "avg_us": "454",
+        "max_us": "631"
+      },
+      "bmp": {
+        "name": "bmp",
+        "n": "7223",
+        "min_us": "875",
+        "avg_us": "1238",
+        "max_us": "11489"
+      },
+      "key": {
+        "name": "key",
+        "n": "18",
+        "min_us": "269",
+        "avg_us": "353",
+        "max_us": "423"
+      },
+      "cmd": {
+        "name": "cmd",
+        "n": "118",
+        "min_us": "384",
+        "avg_us": "1950",
+        "max_us": "4655"
+      },
+      "store": {
+        "name": "store",
+        "n": "9",
+        "min_us": "50507",
+        "avg_us": "53288",
+        "max_us": "62931"
+      },
+      "export": {
+        "name": "export",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "btn_lat": {
+        "name": "btn_lat",
+        "n": "18",
+        "min_us": "19834",
+        "avg_us": "35658",
+        "max_us": "53866"
+      },
+      "cmd_lat": {
+        "name": "cmd_lat",
+        "n": "118",
+        "min_us": "217",
+        "avg_us": "1546",
+        "max_us": "4314"
+      },
+      "isr_task": {
+        "name": "isr_task",
+        "n": "31",
+        "min_us": "159",
+        "avg_us": "14083",
+        "max_us": "41357"
+      },
+      "bus_wait": {
+        "name": "bus_wait",
+        "n": "7223",
+        "min_us": "1520",
+        "avg_us": "5466",
+        "max_us": "61726"
+      },
+      "rtc_max": {
+        "name": "rtc_max",
+        "n": "0",
+        "min_us": "0",
+        "avg_us": "0",
+        "max_us": "0"
+      },
+      "tick_hook": {
+        "name": "tick_hook",
+        "n": "3609394",
+        "min_us": "17",
+        "avg_us": "22",
+        "max_us": "154"
+      }
+    },
+    "jitter": {
+      "task": "ldr",
+      "n": "180469",
+      "min_us": "-165",
+      "max_us": "186",
+      "missed": "0",
+      "hist": "180467,2,0,0,0"
+    },
+    "mem": {
+      "stack_used": 512,
+      "stack_total": 512
+    },
+    "load_uart": {
+      "tick_hz": "1000",
+      "ore": "0",
+      "drop": "0",
+      "bad": "0",
+      "bmp_err": "0",
+      "store_err": "0"
+    },
+    "last": {
+      "ok": "1",
+      "slot": "0",
+      "dmg": "0",
+      "seq": "9",
+      "id": "9",
+      "dose": "90702612",
+      "valid": "119977",
+      "skip": "0",
+      "tmin": "240",
+      "tmax": "240",
+      "flags": "1"
+    },
+    "evt_count": 27,
+    "evts": [
+      {
+        "t_us": "5016435",
+        "name": "btn_open",
+        "id": "1",
+        "lat_us": "20335"
+      },
+      {
+        "t_us": "44711422",
+        "name": "budget_hit",
+        "id": "1",
+        "dose": "30009420"
+      },
+      {
+        "t_us": "125016070",
+        "name": "btn_close",
+        "id": "1",
+        "lat_us": "19835",
+        "seq": "0"
+      },
+      {
+        "t_us": "245016454",
+        "name": "btn_open",
+        "id": "2",
+        "lat_us": "20335"
+      },
+      {
+        "t_us": "284706444",
+        "name": "budget_hit",
+        "id": "2",
+        "dose": "30005640"
+      },
+      {
+        "t_us": "365016077",
+        "name": "btn_close",
+        "id": "2",
+        "lat_us": "19835",
+        "seq": "1"
+      },
+      {
+        "t_us": "485016457",
+        "name": "btn_open",
+        "id": "3",
+        "lat_us": "20334"
+      },
+      {
+        "t_us": "524701456",
+        "name": "budget_hit",
+        "id": "3",
+        "dose": "30001860"
+      },
+      {
+        "t_us": "605016082",
+        "name": "btn_close",
+        "id": "3",
+        "lat_us": "19835",
+        "seq": "2"
+      },
+      {
+        "t_us": "725037531",
+        "name": "btn_open",
+        "id": "4",
+        "lat_us": "41411"
+      }
+    ],
+    "pong_count": 58,
+    "pong_lat_max_us": 1460,
+    "hb_count": 3616,
+    "hb_first_ms": 1032,
+    "hb_last_ms": 3616018
+  }
+}

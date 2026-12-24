@@ -1,0 +1,16 @@
+{
+  "S2.vcd": {
+    "vcd_end_ms": 1072041.405,
+    "adc_n": 53601,
+    "adc_min_us": 19935.0,
+    "adc_avg_us": 19999.8,
+    "adc_max_us": 29455.6,
+    "adc_missed_gt25ms": 1,
+    "key_to_evt_n": 7,
+    "key_to_evt_min_us": 19850.3,
+    "key_to_evt_avg_us": 23147.0,
+    "key_to_evt_max_us": 41426.9,
+    "store_n": 3,
+    "store_max_us": 5659.3
+  }
+}
